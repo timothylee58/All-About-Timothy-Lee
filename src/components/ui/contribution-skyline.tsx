@@ -496,19 +496,19 @@ export default function ContributionSkyline({
   const df = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" }), [locale])
   const dfy = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
   const dfl = React.useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
-  const noun = (n: number) => (n === 1 ? unit : plural)
-  const describe = (i: number) => {
+  const noun = React.useCallback((n: number) => n === 1 ? unit : plural, [unit, plural])
+  const describe = React.useCallback((i: number) => {
     const c = model.cells[i]
     if (!c) return ""
     return (c.count ? nf.format(c.count) + " " + noun(c.count) : "No " + plural) + " on " + dfl.format(dayMs(c.date))
-  }
+  }, [model, nf, noun, plural, dfl])
 
   // Everything the render loop reads, refreshed every render so the loop never closes over stale props.
   const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe })
   // Layout effect, not render: React forbids ref writes during render, and this still runs before the loop's effects.
   React.useLayoutEffect(() => {
     cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe }
-  })
+  }, [model, duration, heightScale, orbit, palette, legendLevel, onCellClick, view, describe])
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -1372,7 +1372,7 @@ export default function ContributionSkyline({
                   onFocus={() => setLegendLevel(i)}
                   onBlur={() => setLegendLevel(-1)}
                   onClick={() => setLegendLevel((l) => (l === i ? -1 : i))}
-                  className="h-[11px] w-[11px] cursor-pointer rounded-[2px] border-0 p-0 transition-[background-color,transform] duration-500 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
+                  className="h-6 w-6 cursor-pointer rounded-[2px] border-0 p-0 transition-[background-color,transform] duration-500 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
                   style={{
                     background: c,
                     outlineColor: "var(--color-foreground, #171717)",

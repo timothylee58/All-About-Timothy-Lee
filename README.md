@@ -1,7 +1,10 @@
-👋 Hi, I’m Timothy Lee Yung Yau (username: @timothylee58)
-- Malaysian
-- Gen-Z
+# Tmthy
 
+An interactive portfolio for Timothy Lee Yung Yau. Pilot a capsule through Horizon for projects, Dusk for experience and Space for skills and AI safety. The mission index opens each section directly. The server-rendered portfolio is also available at `/classic`.
+
+![Tmthy landing screen with its illustrated orbit and flight capsule](docs/tmthy.webp)
+
+The mission titles use locally hosted Instrument Serif. Geist and Geist Mono carry the interface and flight readouts. Portfolio facts and destinations live in `src/data`.
 
 ## Featured: Contribution Skyline
 
@@ -15,9 +18,11 @@ A year of activity as a GitHub-style heat map that folds up into an isometric 3D
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in GITHUB_TOKEN
+cp .env.example .env.local   # optional settings for the live skyline and public domain
 npm run dev
 ```
+
+Set `NEXT_PUBLIC_SITE_URL` once the production domain is chosen. It supplies the canonical URL, sitemap and portfolio demo destination.
 
 **Real contribution data.** The Contribution Skyline shows your GitHub profile-wide contribution calendar (commits, PRs, issues and reviews across all repos). It is fetched on the server with `GITHUB_TOKEN` (a token that can read your public profile; no repo scopes needed) and cached for an hour. Set the same variable in your hosting provider's environment settings. Without it, or if GitHub is unreachable, the skyline falls back to a generated sample year, labelled "(sample data)", and the reason is logged as `[contributions] ...` (in the build output, and in server logs on later hourly refreshes). Private contributions only appear if "Include private contributions on my profile" is enabled in your GitHub profile settings.
 
