@@ -1,25 +1,20 @@
+import { publicCalendar } from "./public-calendar"
 import { cacheLife } from "next/cache"
 
 import type { ContributionDay } from "@/components/ui/contribution-skyline"
 import { CALENDAR_QUERY, parseCalendar } from "@/lib/github-calendar"
 
-// Cached for an hour (Cache Components, see next.config.ts) so GitHub is hit at most once an hour.
-// Returns null instead of throwing so the page still renders (with sample data) when the token is missing or GitHub is down.
-// The reason for a fallback is logged, because a silent sample-data skyline is otherwise indistinguishable from a working one.
+// Both views use the same calendar and fall back explicitly when GitHub is unavailable.
 export async function getContributions(login: string): Promise<ContributionDay[] | null> {
   "use cache"
   cacheLife("hours")
 
   const token = process.env.GITHUB_TOKEN
-  if (!token) {
-    console.warn("[contributions] GITHUB_TOKEN is not set; showing sample data")
-    return null
-  }
-
   try {
+    if (!token) return await publicCalendar(login)
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "mission-timothy" },
       body: JSON.stringify({ query: CALENDAR_QUERY, variables: { login } }),
     })
     if (!res.ok) {

@@ -10,9 +10,9 @@ The mission titles use locally hosted Instrument Serif. Geist and Geist Mono car
 
 A year of activity as a GitHub-style heat map that folds up into an isometric 3D skyline. Canvas + React, no chart library. Built for my portfolio site (Next.js, TypeScript, Tailwind, shadcn/ui), and it lives in [`src/components/ui/contribution-skyline.tsx`](src/components/ui/contribution-skyline.tsx).
 
-![Contribution Skyline: a year of activity rendered as an isometric 3D skyline](docs/contribution-skyline.png)
+[![Timothy Lee’s GitHub contribution skyline](https://mission-timothy.timothylee-lyy.workers.dev/skyline.svg)](https://mission-timothy.timothylee-lyy.workers.dev/classic#flight-log)
 
-<sub>Static preview rendered from generated sample data. The live component is interactive: hover a day for its count, arrow keys to explore, drag to orbit, and toggle between the flat and 3D views.</sub>
+The preview refreshes from my GitHub contribution calendar. Select it to explore the interactive skyline, inspect an individual day, or switch between the flat and 3D views.
 
 ## Running the portfolio site
 
@@ -24,7 +24,7 @@ npm run dev
 
 Set `NEXT_PUBLIC_SITE_URL` once the production domain is chosen. It supplies the canonical URL, sitemap and portfolio demo destination.
 
-**Real contribution data.** The Contribution Skyline shows your GitHub profile-wide contribution calendar (commits, PRs, issues and reviews across all repos). It is fetched on the server with `GITHUB_TOKEN` (a token that can read your public profile; no repo scopes needed) and cached for an hour. Set the same variable in your hosting provider's environment settings. Without it, or if GitHub is unreachable, the skyline falls back to a generated sample year, labelled "(sample data)", and the reason is logged as `[contributions] ...` (in the build output, and in server logs on later hourly refreshes). Private contributions only appear if "Include private contributions on my profile" is enabled in your GitHub profile settings.
+**Contribution data.** The server reads the public GitHub calendar for `timothylee58`. Setting an optional server-side `GITHUB_TOKEN` selects the GitHub GraphQL API. The interactive skyline labels sample data if the fetch fails. The README image returns an error on fetch failure so it never presents sample counts as real activity.
 
 ## About Me
 I built full-stack, AI-powered applications — and I bring logistical operational context that most developers don't have.
@@ -46,5 +46,5 @@ Let's connect.
 ## Socials
 
 - https://jomqr.my/yungyaulee
-[Personal Website: Soon]
+[Live portfolio](https://mission-timothy.timothylee-lyy.workers.dev/)
 

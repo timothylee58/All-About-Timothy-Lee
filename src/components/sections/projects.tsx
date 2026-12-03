@@ -10,7 +10,7 @@ export default function Projects({ children }: { children?: React.ReactNode }) {
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-      <h3 className="text-title-1-medium">Flight log</h3>
+      <h3 id="flight-log" className="text-title-1-medium">Flight log</h3>
       {children}
     </section>
   )
