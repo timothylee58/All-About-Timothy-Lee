@@ -1,13 +1,20 @@
 import { publicCalendar } from "./public-calendar"
-import { cacheLife } from "next/cache"
 
 import type { ContributionDay } from "@/components/ui/contribution-skyline"
 import { CALENDAR_QUERY, parseCalendar } from "@/lib/github-calendar"
 
 // Both views use the same calendar and fall back explicitly when GitHub is unavailable.
 export async function getContributions(login: string): Promise<ContributionDay[] | null> {
-  "use cache"
-  cacheLife("hours")
+  const cached = calendars.get(login)
+  if (cached && Date.now() < cached.until) return cached.days
+  const days = await fetchContributions(login)
+  if (days) calendars.set(login, { days, until: Date.now() + 3600_000 })
+  return days
+}
+
+const calendars = new Map<string, { days: ContributionDay[]; until: number }>()
+
+async function fetchContributions(login: string): Promise<ContributionDay[] | null> {
 
   const token = process.env.GITHUB_TOKEN
   try {

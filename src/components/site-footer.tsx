@@ -1,11 +1,6 @@
-import { cacheLife } from "next/cache"
-
 import { CONTACT_EMAIL, GITHUB_LOGIN } from "@/data/site"
 
-// Cached for a day: reading the current year is request-time data under Cache Components, and a stale year for <24h is harmless.
-export default async function SiteFooter() {
-  "use cache"
-  cacheLife("days")
+export default function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
