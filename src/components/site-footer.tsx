@@ -1,31 +1,37 @@
-import { CONTACT_EMAIL, GITHUB_LOGIN } from "@/data/site"
+import { CONTACT_EMAIL, identity, socials } from "@/data/site"
 
+// The footer is pinned behind the page and uncovered as the content scrolls away (see .curtain in globals.css).
 export default function SiteFooter() {
   const year = new Date().getFullYear()
-
   return (
-    <footer className="mt-8 border-t border-border">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>&copy; {year} Timothy Lee Yung Yau. Built with Next.js, Tailwind CSS and shadcn/ui.</p>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <footer className="curtain" aria-label="Site footer">
+      <div className="curtain-inner">
+        <div className="classic-width">
+          <p className="eyebrow">Mission complete</p>
+          <p className="display curtain-title">Thanks for stopping by.</p>
+          <p>{identity.status}</p>
+          <ul className="curtain-links">
             <li>
-              <a className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground" href={`https://github.com/${GITHUB_LOGIN}`} target="_blank" rel="noreferrer">
-                GitHub
+              <a href={"mailto:" + CONTACT_EMAIL}>Email</a>
+            </li>
+            <li>
+              <a href={socials[1].url} target="_blank" rel="noopener noreferrer">
+                LinkedIn<span className="sr-only"> (opens in new tab)</span>
               </a>
             </li>
             <li>
-              <a className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground" href={`mailto:${CONTACT_EMAIL}`}>
-                Email
+              <a href={socials[0].url} target="_blank" rel="noopener noreferrer">
+                GitHub<span className="sr-only"> (opens in new tab)</span>
               </a>
             </li>
             <li>
-              <a className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground" href="#">
-                Back to top
-              </a>
+              <a href="#intro">Back to top</a>
             </li>
           </ul>
-        </nav>
+          <p className="curtain-fine">
+            © {year} Timothy Lee Yung Yau · Built with Next.js, Tailwind CSS and Framer Motion
+          </p>
+        </div>
       </div>
     </footer>
   )

@@ -1101,3 +1101,294 @@ a {
     font-size: 1.3rem;
   }
 }
+
+/* ───────────────────────── Classic view: motion effects ─────────────────────────
+   Pointer and scroll effects are switched on from JS (useMotionEnabled / useHoverEnabled), so the states below only matter
+   when those effects are running. Everything degrades to plain static markup for reduced motion, narrow screens and no-JS. */
+
+/* Heading letter-flip */
+.flip-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.flip-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+  padding-inline: 0.03em;
+  margin-inline: -0.03em;
+  vertical-align: top;
+}
+.flip-letter {
+  display: inline-block;
+}
+@media (scripting: none) {
+  .flip-letter {
+    transform: none !important;
+  }
+}
+
+/* Role swap (hero) */
+.role-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--m-lilac);
+  @apply text-body-medium;
+}
+.role-swap {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.125rem;
+}
+/* Only the interactive version (hover pointer, motion allowed) gets the dashed "this does something" underline. */
+.role-swap[tabindex] {
+  cursor: default;
+  border-block-end: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+}
+.role-sizer {
+  visibility: hidden;
+  white-space: nowrap;
+}
+.role-text {
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+}
+
+/* Scroll-scrubbed words */
+.scroll-word {
+  display: inline-block;
+}
+
+/* Tag ticker */
+.ticker {
+  overflow: hidden;
+  border-block-end: 1px solid var(--color-border-button-default);
+  background: var(--color-background-full);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 110s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+.ticker ul {
+  display: flex;
+  flex: none;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 1rem 2.25rem 1rem 0;
+  list-style: none;
+  white-space: nowrap;
+  font-family: var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  @apply text-caption-1-medium;
+}
+.ticker li:before {
+  content: "✦";
+  margin-inline-end: 0.75rem;
+  opacity: 0.45;
+}
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    mask-image: none;
+  }
+  .ticker-track {
+    width: auto;
+    animation: none;
+  }
+  .ticker ul {
+    flex-wrap: wrap;
+    white-space: normal;
+    padding-inline: 5%;
+  }
+  .ticker ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Nav: frosted glass once scrolled, hairline draws in */
+.classic-nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  border-block-end-color: transparent;
+  transition:
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+.classic-nav:after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 1px;
+  background: var(--color-border-button-default);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease-out;
+}
+.classic-nav[data-scrolled="true"] {
+  background: color-mix(in srgb, var(--color-background-full) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.classic-nav[data-scrolled="true"]:after {
+  transform: scaleX(1);
+}
+.classic-section {
+  scroll-margin-block-start: 6rem;
+}
+
+/* Curtain footer: pinned behind the page, uncovered as the content scrolls away */
+.curtain-main {
+  position: relative;
+  z-index: 1;
+  background: var(--color-background-full);
+}
+.curtain-inner {
+  display: grid;
+  align-content: end;
+  min-height: 24rem;
+  padding: clamp(3rem, 8vw, 6rem) 5% 2rem;
+  background: var(--m-space-mid);
+  color: var(--m-paper);
+}
+.curtain-inner > .classic-width {
+  width: 100%;
+}
+.curtain-title {
+  color: var(--m-paper);
+}
+.curtain-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.curtain-links a {
+  color: var(--m-lilac);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.curtain-fine {
+  opacity: 0.7;
+  @apply text-caption-1-medium;
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .curtain {
+    height: 60vh;
+    min-height: 24rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .curtain-inner {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 60vh;
+  }
+}
+
+/* Project cards: cursor glow, tilt, and the floating preview window */
+.project-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.35s ease-out,
+    border-color 0.2s;
+}
+.project-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    18rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-text-primary) 9%, transparent),
+    transparent 70%
+  );
+}
+.project-card[data-hot] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition-duration: 0.08s, 0.2s;
+  border-color: var(--color-border-button-hover);
+}
+.project-card[data-hot]:before {
+  opacity: 1;
+}
+.project-preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 50;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 10.5rem;
+  padding: 1rem 1.25rem;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--m-paper) 25%, transparent);
+  border-radius: 1.5rem;
+  background: var(--m-space-mid);
+  color: var(--m-paper);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.55);
+}
+.project-preview p {
+  margin: 0;
+}
+.project-preview-title {
+  font-family: var(--font-mission-serif), Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.project-preview-stack {
+  font-family: var(--font-geist-mono), monospace;
+  opacity: 0.75;
+  @apply text-caption-1-medium;
+}
+
+/* Chip highlight (skills) */
+.chip-field {
+  position: relative;
+}
+.chip-highlight.chip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-background-primary-default);
+}
+
+/* Flight log: the skyline sticks while scrolling through a tall track scrubs the flat-to-3D morph */
+.flight-log[data-scrub="true"] {
+  height: 230vh;
+}
+.flight-log[data-scrub="true"] .flight-sticky {
+  position: sticky;
+  inset-block-start: 6rem;
+}

@@ -1,3 +1,4 @@
+import FlipText from "@/components/FlipText"
 import { experience, languages, threats } from "@/data/profile"
 import { RoleCard, Education, Credentials, Skills, Chips } from "@/mission/PortfolioCards"
 export default function About() {
@@ -6,7 +7,9 @@ export default function About() {
     <>
       <section id="about" className="classic-section">
         <p className="eyebrow">Dusk</p>
-        <h2>Experience</h2>
+        <h2>
+          <FlipText>Experience</FlipText>
+        </h2>
         {companies.map((company) => (
           <div key={company} className="grid gap-3">
             <h3 className="text-title-1-medium">{company}</h3>
@@ -23,7 +26,9 @@ export default function About() {
       </section>
       <section id="skills" className="classic-section">
         <p className="eyebrow">Space</p>
-        <h2>Skills & AI safety</h2>
+        <h2>
+          <FlipText>Skills & AI safety</FlipText>
+        </h2>
         <Skills />
         <h3 className="text-title-1-medium">Safeguards in practice</h3>
         <dl className="card-grid">

@@ -292,6 +292,11 @@ export interface ContributionSkylineProps {
   /** Seed for the generated sample year. */
   seed?: number
   onCellClick?: (day: ContributionDay) => void
+  /**
+   * Scrubbed morph, 0 (flat heat map) to 1 (3D skyline). When set, it drives the camera and bar wave directly (eased toward the
+   * value), so scrolling can scrub the transformation; `view`, `defaultView`, `duration` and the toggle are then ignored.
+   */
+  progress?: number
   className?: string
 }
 
@@ -437,6 +442,28 @@ function Stat({
   )
 }
 
+/** 0 → 1 (eased) once `active` turns true, for counting the stat numbers up. Jumps straight to 1 under reduced motion. */
+function useCountUp(active: boolean, ms = 1400): number {
+  const [v, setV] = React.useState(0)
+  React.useEffect(() => {
+    if (!active) return
+    let raf = 0
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      raf = requestAnimationFrame(() => setV(1))
+      return () => cancelAnimationFrame(raf)
+    }
+    const t0 = performance.now()
+    const tick = (now: number) => {
+      const p = clamp01((now - t0) / ms)
+      setV(easeOutCubic(p))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, ms])
+  return v
+}
+
 export default function ContributionSkyline({
   data,
   endDate,
@@ -458,6 +485,7 @@ export default function ContributionSkyline({
   locale = "en-US",
   seed = 7,
   onCellClick,
+  progress,
   className = "",
 }: ContributionSkylineProps) {
   const endKey = endDate == null ? null : dayMs(endDate)
@@ -484,6 +512,7 @@ export default function ContributionSkyline({
   const [active, setActive] = React.useState(-1)
   const [legendLevel, setLegendLevel] = React.useState(-1)
   const [announce, setAnnounce] = React.useState("")
+  const [seen, setSeen] = React.useState(false)
 
   const rootRef = React.useRef<HTMLElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
@@ -504,11 +533,11 @@ export default function ContributionSkyline({
   }, [model, nf, noun, plural, dfl])
 
   // Everything the render loop reads, refreshed every render so the loop never closes over stale props.
-  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe })
+  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe })
   // Layout effect, not render: React forbids ref writes during render, and this still runs before the loop's effects.
   React.useLayoutEffect(() => {
-    cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe }
-  }, [model, duration, heightScale, orbit, palette, legendLevel, onCellClick, view, describe])
+    cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe }
+  }, [model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, view, describe])
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -851,7 +880,24 @@ export default function ContributionSkyline({
       last = now
       let moving = false
 
-      if (t !== target) {
+      const scrub = cfg.current.progress
+      if (scrub !== undefined) {
+        // Scrubbed: ease t toward the supplied progress instead of running a timed morph.
+        const goal = clamp01(scrub)
+        const nextTarget = goal > 0.98 ? 1 : 0
+        if (nextTarget !== target) {
+          target = nextTarget
+          if (!target) {
+            yawGoal = 0
+            elevGoal = 0
+          }
+          canvas.style.cursor = cfg.current.orbit && target === 1 ? "grab" : "default"
+        }
+        if (Math.abs(goal - t) > 1e-3) {
+          t += (goal - t) * (reduced ? 1 : 1 - Math.exp(-dt * 10))
+          moving = true
+        } else t = goal
+      } else if (t !== target) {
         const step = reduced ? 1 : (dt * 1000) / Math.max(1, cfg.current.duration)
         t = target > t ? Math.min(target, t + step) : Math.max(target, t - step)
         moving = true
@@ -1039,6 +1085,7 @@ export default function ContributionSkyline({
     }
 
     const setTarget = () => {
+      if (cfg.current.progress !== undefined) return
       const goal = cfg.current.target
       if (!entered) return
       if (goal !== target) {
@@ -1060,6 +1107,7 @@ export default function ContributionSkyline({
     const enter = () => {
       if (entered) return
       entered = true
+      cfg.current.setSeen(true)
       if (reduced) t = cfg.current.target
       setTarget()
     }
@@ -1139,7 +1187,7 @@ export default function ContributionSkyline({
 
   React.useEffect(() => {
     engine.current?.kick()
-  }, [view, legendLevel])
+  }, [view, legendLevel, progress])
 
   React.useEffect(() => {
     engine.current?.load()
@@ -1161,14 +1209,17 @@ export default function ContributionSkyline({
     const f = withYear ? dfy : df
     return f.format(dayMs(a)) + " — " + f.format(dayMs(b))
   }
-  const is3d = view === "3d"
+  const scrubbed = progress !== undefined
+  const is3d = scrubbed ? progress > 0.6 : view === "3d"
+  const c = useCountUp(seen)
+  const count = (n: number) => nf.format(Math.round(n * c))
   const corners = showStats && width >= 560
   const bigSize = Math.round(Math.max(30, Math.min(56, width * 0.058)))
   const statBlocks = [
-    { label: "1 year total", value: nf.format(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
-    { label: "Busiest day", value: nf.format(stats.busiest.count), unit: noun(stats.busiest.count), sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—" },
-    { label: "Longest streak", value: nf.format(stats.longest.days), unit: stats.longest.days === 1 ? "day" : "days", sub: range(stats.longest.start, stats.longest.end) },
-    { label: "Current streak", value: nf.format(stats.current.days), unit: stats.current.days === 1 ? "day" : "days", sub: range(stats.current.start, stats.current.end) },
+    { label: "1 year total", value: count(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
+    { label: "Busiest day", value: count(stats.busiest.count), unit: noun(stats.busiest.count), sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—" },
+    { label: "Longest streak", value: count(stats.longest.days), unit: stats.longest.days === 1 ? "day" : "days", sub: range(stats.longest.start, stats.longest.end) },
+    { label: "Current streak", value: count(stats.current.days), unit: stats.current.days === 1 ? "day" : "days", sub: range(stats.current.start, stats.current.end) },
   ]
   const showRow = showStats && !(is3d && corners)
   const ease = "cubic-bezier(0.65, 0, 0.35, 1)"
@@ -1195,7 +1246,7 @@ export default function ContributionSkyline({
             </>
           )}
         </h3>
-        {showToggle && (
+        {showToggle && !scrubbed && (
           <div
             role="group"
             aria-label="Chart view"

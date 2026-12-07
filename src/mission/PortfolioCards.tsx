@@ -11,6 +11,7 @@ import {
   RiMailLine,
 } from "@remixicon/react"
 import { ButtonLink } from "@/components/base/buttons/button"
+import ChipField from "@/components/ChipField"
 import { projects, type Project } from "@/data/projects"
 import { CONTACT_EMAIL, LINKS_PAGE_URL, socials } from "@/data/site"
 import {
@@ -63,7 +64,7 @@ export function Chips({ items }: { items: string[] }) {
 
 export function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
   return (
-    <article className="paper-card grid content-start gap-3 p-5">
+    <article className="paper-card project-card grid content-start gap-3 p-5" data-project={project.slug}>
       <h3 className="text-title-2-medium">{project.title}</h3>
       <p>{project.descriptor}</p>
       {!compact &&
@@ -106,14 +107,14 @@ export function RoleCard({ role }: { role: (typeof experience)[number] }) {
 
 export function Skills() {
   return (
-    <div className="card-grid">
+    <ChipField>
       {skillGroups.map((g) => (
         <div key={g.group} className="paper-card p-5 grid content-start gap-3">
           <h3 className="text-headline-medium">{g.group}</h3>
           <Chips items={g.items} />
         </div>
       ))}
-    </div>
+    </ChipField>
   )
 }
 export function Credentials() {
