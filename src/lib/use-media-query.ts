@@ -28,3 +28,15 @@ export function useHoverEnabled(): boolean {
   const pointer = useMediaQuery(POINTER)
   return motion && pointer
 }
+
+/** Current viewport height in px (800 on the server and during hydration). */
+export function useViewportHeight(): number {
+  return useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("resize", onChange)
+      return () => window.removeEventListener("resize", onChange)
+    },
+    () => window.innerHeight,
+    () => 800,
+  )
+}

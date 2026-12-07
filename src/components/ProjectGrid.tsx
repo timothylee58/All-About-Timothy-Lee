@@ -20,6 +20,8 @@ export default function ProjectGrid({ projects, children }: { projects: ProjectP
   const enabled = useHoverEnabled()
   const [active, setActive] = useState<string | null>(null)
   const card = useRef<HTMLElement | null>(null)
+  const win = useRef<HTMLDivElement>(null)
+  const visible = useRef(false)
   const x = useSpring(useMotionValue(0), spring)
   const y = useSpring(useMotionValue(0), spring)
 
@@ -32,6 +34,8 @@ export default function ProjectGrid({ projects, children }: { projects: ProjectP
   function move(e: PointerEvent<HTMLDivElement>) {
     if (!enabled || e.pointerType !== "mouse") return
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-project]")
+    const wasVisible = visible.current
+    visible.current = !!el
     if (el !== card.current) {
       reset(card.current)
       card.current = el
@@ -46,14 +50,26 @@ export default function ProjectGrid({ projects, children }: { projects: ProjectP
     el.style.setProperty("--my", e.clientY - r.top + "px")
     el.style.setProperty("--rx", (0.5 - py) * 5 + "deg")
     el.style.setProperty("--ry", (px - 0.5) * 5 + "deg")
-    const flip = e.clientX + 28 + WIDTH > window.innerWidth - 16
-    x.set(snap(flip ? e.clientX - 28 - WIDTH : e.clientX + 28))
-    y.set(snap(e.clientY + 28))
+    // Flip to the other side of the cursor when the window would leave the viewport, horizontally or vertically.
+    const h = win.current?.offsetHeight ?? 190
+    const flipX = e.clientX + 28 + WIDTH > window.innerWidth - 16
+    const flipY = e.clientY + 28 + h > window.innerHeight - 16
+    const nx = snap(flipX ? e.clientX - 28 - WIDTH : e.clientX + 28)
+    const ny = snap(flipY ? e.clientY - 28 - h : e.clientY + 28)
+    // The springs rest at 0,0, so the first placement after the window was hidden must jump rather than glide in from the corner.
+    if (wasVisible) {
+      x.set(nx)
+      y.set(ny)
+    } else {
+      x.jump(nx)
+      y.jump(ny)
+    }
   }
 
   function leave() {
     reset(card.current)
     card.current = null
+    visible.current = false
     setActive(null)
   }
 
@@ -65,6 +81,7 @@ export default function ProjectGrid({ projects, children }: { projects: ProjectP
         {enabled && shown && (
           <motion.div
             key="preview"
+            ref={win}
             className="project-preview"
             aria-hidden="true"
             style={{ x, y, width: WIDTH }}

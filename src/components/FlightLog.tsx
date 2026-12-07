@@ -4,14 +4,17 @@ import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
 import { useMotionValueEvent, useScroll, useTransform } from "framer-motion"
 import type { ContributionDay } from "@/components/ui/contribution-skyline"
-import { useMotionEnabled } from "@/lib/use-media-query"
+import { useMotionEnabled, useViewportHeight } from "@/lib/use-media-query"
 
 const Skyline = dynamic(() => import("@/components/ui/contribution-skyline"), { ssr: false })
 
-export default function FlightLog({ days }: { days: ContributionDay[] | null }) {
+// `scrub` is only for the classic page, where the window scrolls. The mission recap shows this same component inside a panel
+// that scrolls on its own, so there it must stay a plain, self-contained card.
+export default function FlightLog({ days, scrub: scrubWanted = false }: { days: ContributionDay[] | null; scrub?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
-  const scrub = useMotionEnabled()
+  const scrub = useMotionEnabled() && scrubWanted
+  const viewport = useViewportHeight()
   const [progress, setProgress] = useState(0)
   // The track is tall and the skyline sticks inside it, so scrolling through the track plays the flat-to-3D morph.
   const { scrollYProgress } = useScroll({ target: root, offset: ["start 96px", "end end"] })
@@ -42,6 +45,8 @@ export default function FlightLog({ days }: { days: ContributionDay[] | null }) 
             endDate={days ? undefined : "2017-11-08"}
             palette="grape"
             progress={scrub ? progress : undefined}
+            // The card is pinned at 6rem: leave room for its header and footer rows so the whole card fits on screen.
+            maxHeight={scrub ? Math.max(320, Math.min(620, viewport - 300)) : undefined}
           />
         ) : (
           <p>{days ? "GitHub contribution calendar" : "Contribution Skyline · sample data"}</p>

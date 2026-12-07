@@ -297,6 +297,8 @@ export interface ContributionSkylineProps {
    * value), so scrolling can scrub the transformation; `view`, `defaultView`, `duration` and the toggle are then ignored.
    */
   progress?: number
+  /** Upper bound, in px, for the height of the 3D stage. Defaults to 620. A pinned host can lower it to keep the whole card on screen. */
+  maxHeight?: number
   className?: string
 }
 
@@ -464,6 +466,9 @@ function useCountUp(active: boolean, ms = 1400): number {
   return v
 }
 
+/** Scrub progress at which the chart counts as 3D: the orbit hint and corner stats appear and dragging starts to orbit. */
+const SCRUB_3D = 0.6
+
 export default function ContributionSkyline({
   data,
   endDate,
@@ -486,6 +491,7 @@ export default function ContributionSkyline({
   seed = 7,
   onCellClick,
   progress,
+  maxHeight,
   className = "",
 }: ContributionSkylineProps) {
   const endKey = endDate == null ? null : dayMs(endDate)
@@ -533,11 +539,11 @@ export default function ContributionSkyline({
   }, [model, nf, noun, plural, dfl])
 
   // Everything the render loop reads, refreshed every render so the loop never closes over stale props.
-  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe })
+  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, maxHeight, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe })
   // Layout effect, not render: React forbids ref writes during render, and this still runs before the loop's effects.
   React.useLayoutEffect(() => {
-    cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe }
-  }, [model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, view, describe])
+    cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, maxHeight, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, setSeen, describe }
+  }, [model, duration, heightScale, orbit, palette, legendLevel, onCellClick, progress, maxHeight, view, describe])
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -702,7 +708,7 @@ export default function ContributionSkyline({
       H2 = 20 + 4 + ((b2.maxy - b2.miny) / (b2.maxx - b2.minx)) * (W - gutter - 4)
       const b3 = extent(camera(1), 1, true)
       const natural = ((b3.maxy - b3.miny) / (b3.maxx - b3.minx)) * (W - 40) + 40
-      H3 = Math.max(Math.min(natural, W * 0.72, 620), Math.min(natural, 240))
+      H3 = Math.max(Math.min(natural, W * 0.72, cfg.current.maxHeight ?? 620), Math.min(natural, 240))
       Hmax = Math.ceil(Math.max(H2, H3))
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(Hmax * dpr)
@@ -884,7 +890,7 @@ export default function ContributionSkyline({
       if (scrub !== undefined) {
         // Scrubbed: ease t toward the supplied progress instead of running a timed morph.
         const goal = clamp01(scrub)
-        const nextTarget = goal > 0.98 ? 1 : 0
+        const nextTarget = goal > SCRUB_3D ? 1 : 0
         if (nextTarget !== target) {
           target = nextTarget
           if (!target) {
@@ -1191,7 +1197,7 @@ export default function ContributionSkyline({
 
   React.useEffect(() => {
     engine.current?.load()
-  }, [model, heightScale])
+  }, [model, heightScale, maxHeight])
 
   React.useEffect(() => {
     engine.current?.retheme()
@@ -1210,7 +1216,7 @@ export default function ContributionSkyline({
     return f.format(dayMs(a)) + " — " + f.format(dayMs(b))
   }
   const scrubbed = progress !== undefined
-  const is3d = scrubbed ? progress > 0.6 : view === "3d"
+  const is3d = scrubbed ? progress > SCRUB_3D : view === "3d"
   const c = useCountUp(seen)
   const count = (n: number) => nf.format(Math.round(n * c))
   const corners = showStats && width >= 560

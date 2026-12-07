@@ -13,12 +13,13 @@ import MissionShell from "@/mission/MissionShell"
 export default async function Portfolio({ classicOnly = false }: { classicOnly?: boolean }) {
   const contributions = await getContributions(GITHUB_LOGIN)
   const flightLog = <FlightLog days={contributions} />
+  const classicFlightLog = <FlightLog days={contributions} scrub />
   const content = (
     <>
       <main className="curtain-main">
         <Hero />
         <Ticker />
-        <Projects>{flightLog}</Projects>
+        <Projects>{classicFlightLog}</Projects>
         <About />
         <Contact />
       </main>
