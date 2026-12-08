@@ -1,5 +1,7 @@
 import Image from "next/image"
 import { identity } from "@/data/site"
+import RoleSwap from "@/components/RoleSwap"
+import ScrollWords from "@/components/ScrollWords"
 export default function Hero() {
   return (
     <section id="intro" className="classic-hero">
@@ -14,7 +16,10 @@ export default function Hero() {
           <br />
           <em>and for AI.</em>
         </h1>
-        <p>{identity.summary}</p>
+        <RoleSwap />
+        <p>
+          <ScrollWords text={identity.summary} />
+        </p>
       </div>
     </section>
   )

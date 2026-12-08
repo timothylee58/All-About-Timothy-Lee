@@ -10,7 +10,7 @@ The mission titles use locally hosted Instrument Serif. Geist and Geist Mono car
 
 A year of activity as a GitHub-style heat map that folds up into an isometric 3D skyline. Canvas + React, no chart library. Built for my portfolio site (Next.js, TypeScript, Tailwind, shadcn/ui), and it lives in [`src/components/ui/contribution-skyline.tsx`](src/components/ui/contribution-skyline.tsx).
 
-[![Timothy Lee’s GitHub contribution skyline](https://mission-timothy.timothylee-lyy.workers.dev/skyline.svg)](https://mission-timothy.timothylee-lyy.workers.dev/classic#flight-log)
+[![Timothy Lee’s GitHub contribution skyline](https://all-about-timothy-lee.timothylee-lyy.workers.dev/skyline.svg)](https://all-about-timothy-lee.timothylee-lyy.workers.dev/classic#flight-log)
 
 The preview refreshes from my GitHub contribution calendar. Select it to explore the interactive skyline, inspect an individual day, or switch between the flat and 3D views.
 
@@ -46,5 +46,5 @@ Let's connect.
 ## Socials
 
 - https://jomqr.my/yungyaulee
-[Live portfolio](https://mission-timothy.timothylee-lyy.workers.dev/)
+[Live portfolio](https://all-about-timothy-lee.timothylee-lyy.workers.dev/)
 

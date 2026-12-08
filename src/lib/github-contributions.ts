@@ -21,7 +21,7 @@ async function fetchContributions(login: string): Promise<ContributionDay[] | nu
     if (!token) return await publicCalendar(login)
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "mission-timothy" },
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "all-about-timothy-lee" },
       body: JSON.stringify({ query: CALENDAR_QUERY, variables: { login } }),
     })
     if (!res.ok) {

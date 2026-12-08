@@ -1,10 +1,10 @@
 {
-  "name": "mission-timothy",
+  "name": "all-about-timothy-lee",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-23",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "workers_dev": true,
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "mission-timothy" }],
-  "vars": { "NEXT_PUBLIC_SITE_URL": "https://mission-timothy.timothylee-lyy.workers.dev" }
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "all-about-timothy-lee" }],
+  "vars": { "NEXT_PUBLIC_SITE_URL": "https://all-about-timothy-lee.timothylee-lyy.workers.dev" }
 }

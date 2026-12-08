@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation"
 import { RiSunLine, RiMoonLine } from "@remixicon/react"
 import { Button } from "@/components/base/buttons/button"
 import Brand from "@/components/Brand"
+import { useScrolled } from "@/lib/use-scrolled"
 
 export default function ClassicNav({ allowed, onEnter }: { allowed?: boolean; onEnter?: () => void }) {
   const router = useRouter()
+  const scrolled = useScrolled()
   const [dark, setDark] = useState(false),
     [capable, setCapable] = useState(false)
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function ClassicNav({ allowed, onEnter }: { allowed?: boolean; on
   }
   const mayFly = allowed ?? capable
   return (
-    <header className="classic-nav">
+    <header className="classic-nav" data-scrolled={scrolled}>
       <Brand />
       <nav aria-label="Classic portfolio">
         <a href="#projects">Projects</a>

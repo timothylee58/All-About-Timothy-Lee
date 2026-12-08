@@ -6,18 +6,25 @@ import FlightLog from "@/components/FlightLog"
 import { GITHUB_LOGIN } from "@/data/site"
 import { getContributions } from "@/lib/github-contributions"
 import ClassicNav from "@/components/ClassicNav"
+import SiteFooter from "@/components/site-footer"
+import Ticker from "@/components/Ticker"
 import MissionShell from "@/mission/MissionShell"
 
 export default async function Portfolio({ classicOnly = false }: { classicOnly?: boolean }) {
   const contributions = await getContributions(GITHUB_LOGIN)
   const flightLog = <FlightLog days={contributions} />
+  const classicFlightLog = <FlightLog days={contributions} scrub />
   const content = (
-    <main>
-      <Hero />
-      <Projects>{flightLog}</Projects>
-      <About />
-      <Contact />
-    </main>
+    <>
+      <main className="curtain-main">
+        <Hero />
+        <Ticker />
+        <Projects>{classicFlightLog}</Projects>
+        <About />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </>
   )
   if (classicOnly)
     return (

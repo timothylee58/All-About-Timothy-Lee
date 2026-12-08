@@ -10,6 +10,8 @@ export type Project = {
   repoUrl: string | null
   featured: boolean
   source: "resume" | "repo"
+  /** Optional screenshot (path under /public) for the floating preview window. Falls back to a text card. */
+  preview?: string
 }
 
 export const projects: Project[] = [
