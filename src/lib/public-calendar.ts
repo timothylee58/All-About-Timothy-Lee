@@ -1,7 +1,7 @@
 // GitHub pairs each calendar cell with an English tooltip containing the exact count.
 export async function publicCalendar(login: string) {
   const response = await fetch(`https://github.com/users/${encodeURIComponent(login)}/contributions`, {
-    headers: { "Accept-Language": "en", "User-Agent": "mission-timothy" },
+    headers: { "Accept-Language": "en", "User-Agent": "all-about-timothy-lee" },
   })
   if (!response.ok) throw new Error(`Public calendar returned ${response.status}`)
   const html = await response.text()
