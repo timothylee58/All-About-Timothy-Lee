@@ -42,7 +42,6 @@ export const metadata: Metadata = {
     images: [{ url: "/mission/key-visual.jpg", width: 1200, height: 630, alt: title }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/mission/key-visual.jpg"] },
-  icons: { icon: "/mission/mark.svg" },
 }
 const person = {
   "@context": "https://schema.org",
