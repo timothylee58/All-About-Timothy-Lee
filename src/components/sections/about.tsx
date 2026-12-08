@@ -29,7 +29,7 @@ export default function About() {
         <h2>
           <FlipText>Skills & AI safety</FlipText>
         </h2>
-        <Skills />
+        <Skills highlight />
         <h3 className="text-title-1-medium">Safeguards in practice</h3>
         <dl className="card-grid">
           {threats.map((t) => (

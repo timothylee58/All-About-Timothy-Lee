@@ -450,8 +450,13 @@ function useCountUp(active: boolean, ms = 1400): number {
   React.useEffect(() => {
     if (!active) return
     let raf = 0
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const finish = () => {
+      cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => setV(1))
+    }
+    if (mq.matches) {
+      finish()
       return () => cancelAnimationFrame(raf)
     }
     const t0 = performance.now()
@@ -461,7 +466,12 @@ function useCountUp(active: boolean, ms = 1400): number {
       if (p < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    // Switching reduced motion on mid-count jumps to the final numbers instead of finishing the animation.
+    mq.addEventListener("change", finish)
+    return () => {
+      mq.removeEventListener("change", finish)
+      cancelAnimationFrame(raf)
+    }
   }, [active, ms])
   return v
 }
@@ -708,7 +718,7 @@ export default function ContributionSkyline({
       H2 = 20 + 4 + ((b2.maxy - b2.miny) / (b2.maxx - b2.minx)) * (W - gutter - 4)
       const b3 = extent(camera(1), 1, true)
       const natural = ((b3.maxy - b3.miny) / (b3.maxx - b3.minx)) * (W - 40) + 40
-      H3 = Math.max(Math.min(natural, W * 0.72, cfg.current.maxHeight ?? 620), Math.min(natural, 240))
+      H3 = Math.max(Math.min(natural, W * 0.72, cfg.current.maxHeight ?? 620), Math.min(natural, 240, cfg.current.maxHeight ?? 620))
       Hmax = Math.ceil(Math.max(H2, H3))
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(Hmax * dpr)
@@ -1217,6 +1227,8 @@ export default function ContributionSkyline({
   }
   const scrubbed = progress !== undefined
   const is3d = scrubbed ? progress > SCRUB_3D : view === "3d"
+  // `duration` times the timed morph; a scrubbed chart has no such morph, so its stats use a fixed, short transition.
+  const uiMs = scrubbed ? 450 : duration
   const c = useCountUp(seen)
   const count = (n: number) => nf.format(Math.round(n * c))
   const corners = showStats && width >= 560
@@ -1317,7 +1329,7 @@ export default function ContributionSkyline({
                     opacity: is3d ? 1 : 0,
                     transform: is3d ? "translateY(0)" : "translateY(-10px)",
                     transitionDuration: is3d ? "600ms" : "300ms",
-                    transitionDelay: is3d ? Math.round(duration * 0.55) + "ms" : "0ms",
+                    transitionDelay: is3d ? Math.round(uiMs * 0.55) + "ms" : "0ms",
                     transitionTimingFunction: ease,
                   }}
                 >
@@ -1331,7 +1343,7 @@ export default function ContributionSkyline({
                     opacity: is3d ? 1 : 0,
                     transform: is3d ? "translateY(0)" : "translateY(10px)",
                     transitionDuration: is3d ? "600ms" : "300ms",
-                    transitionDelay: is3d ? Math.round(duration * 0.65) + "ms" : "0ms",
+                    transitionDelay: is3d ? Math.round(uiMs * 0.65) + "ms" : "0ms",
                     transitionTimingFunction: ease,
                   }}
                 >
@@ -1384,7 +1396,7 @@ export default function ContributionSkyline({
             style={{
               gridTemplateRows: showRow ? "1fr" : "0fr",
               opacity: showRow ? 1 : 0,
-              transitionDuration: duration + "ms",
+              transitionDuration: uiMs + "ms",
               transitionTimingFunction: ease,
             }}
           >

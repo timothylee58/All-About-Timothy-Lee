@@ -105,17 +105,15 @@ export function RoleCard({ role }: { role: (typeof experience)[number] }) {
   )
 }
 
-export function Skills() {
-  return (
-    <ChipField>
-      {skillGroups.map((g) => (
-        <div key={g.group} className="paper-card p-5 grid content-start gap-3">
-          <h3 className="text-headline-medium">{g.group}</h3>
-          <Chips items={g.items} />
-        </div>
-      ))}
-    </ChipField>
-  )
+export function Skills({ highlight = false }: { highlight?: boolean }) {
+  const groups = skillGroups.map((g) => (
+    <div key={g.group} className="paper-card p-5 grid content-start gap-3">
+      <h3 className="text-headline-medium">{g.group}</h3>
+      <Chips items={g.items} />
+    </div>
+  ))
+  // The spring highlight is a classic-page effect; the mission recap renders this same component without it.
+  return highlight ? <ChipField>{groups}</ChipField> : <div className="card-grid">{groups}</div>
 }
 export function Credentials() {
   return (

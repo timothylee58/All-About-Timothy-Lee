@@ -21,7 +21,10 @@ export default function ChipField({ children }: { children: ReactNode }) {
   function over(e: PointerEvent<HTMLDivElement>) {
     if (!enabled || e.pointerType !== "mouse" || !root.current) return
     const chip = (e.target as HTMLElement).closest<HTMLElement>(".chip")
-    if (!chip) return
+    if (!chip) {
+      setShown(false)
+      return
+    }
     const a = root.current.getBoundingClientRect()
     const b = chip.getBoundingClientRect()
     setBox({ x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height, label: chip.textContent ?? "" })

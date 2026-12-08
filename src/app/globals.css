@@ -1152,6 +1152,18 @@ a {
   visibility: hidden;
   white-space: nowrap;
 }
+.role-long {
+  display: none;
+}
+/* The same conditions under which the swap runs (see useHoverEnabled): reserve the longer, phonetic width. */
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .role-short {
+    display: none;
+  }
+  .role-long {
+    display: inline;
+  }
+}
 .role-text {
   position: absolute;
   inset: 0 auto auto 0;
@@ -1159,24 +1171,39 @@ a {
 }
 
 /* Scroll-scrubbed words */
+.scroll-words {
+  display: block;
+}
 .scroll-word {
   display: inline-block;
 }
 
 /* Tag ticker */
-.ticker {
-  overflow: hidden;
+.ticker-wrap {
+  display: flex;
+  align-items: center;
   border-block-end: 1px solid var(--color-border-button-default);
   background: var(--color-background-full);
+}
+.ticker {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-toggle {
+  flex: none;
+  margin-inline: 0.75rem;
+}
+.ticker-wrap[data-paused="true"] .ticker-track {
+  animation-play-state: paused;
 }
 .ticker-track {
   display: flex;
   width: max-content;
   animation: ticker-scroll 110s linear infinite;
 }
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track {
+.ticker:hover .ticker-track {
   animation-play-state: paused;
 }
 .ticker ul {
@@ -1202,7 +1229,11 @@ a {
     transform: translateX(-50%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+/* Static, wrapped list when motion is off, or when scripting is off (the pause button needs scripting). */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .ticker-toggle {
+    display: none;
+  }
   .ticker {
     mask-image: none;
   }
@@ -1221,33 +1252,36 @@ a {
 }
 
 /* Nav: frosted glass once scrolled, hairline draws in */
-.classic-nav {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 30;
-  border-block-end-color: transparent;
-  transition:
-    background-color 0.3s ease,
-    backdrop-filter 0.3s ease;
-}
-.classic-nav:after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -1px;
-  height: 1px;
-  background: var(--color-border-button-default);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1s ease-out;
-}
-.classic-nav[data-scrolled="true"] {
-  background: color-mix(in srgb, var(--color-background-full) 72%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-}
-.classic-nav[data-scrolled="true"]:after {
-  transform: scaleX(1);
+/* Narrow screens keep the plain nav: a sticky two-row header would cost too much of a phone screen. */
+@media (min-width: 760px) {
+  .classic-nav {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+    border-block-end-color: transparent;
+    transition:
+      background-color 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+  .classic-nav:after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    height: 1px;
+    background: var(--color-border-button-default);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease-out;
+  }
+  .classic-nav[data-scrolled="true"] {
+    background: color-mix(in srgb, var(--color-background-full) 72%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  .classic-nav[data-scrolled="true"]:after {
+    transform: scaleX(1);
+  }
 }
 .classic-section {
   scroll-margin-block-start: 6rem;
@@ -1301,6 +1335,13 @@ a {
     inset: auto 0 0 0;
     height: 60vh;
   }
+  /* Its links stay tabbable while the footer is clipped behind the page, so show it above the page while one has focus. */
+  .curtain:focus-within {
+    clip-path: none;
+  }
+  .curtain:focus-within .curtain-inner {
+    z-index: 2;
+  }
 }
 
 /* Project cards: cursor glow, tilt, and the floating preview window */
@@ -1341,7 +1382,7 @@ a {
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  min-height: 10.5rem;
+  height: 13rem; /* keep in step with HEIGHT in ProjectGrid.tsx */
   padding: 1rem 1.25rem;
   overflow: hidden;
   pointer-events: none;
@@ -1354,12 +1395,25 @@ a {
 .project-preview p {
   margin: 0;
 }
+.project-preview-title,
+.project-preview-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .project-preview-title {
+  -webkit-line-clamp: 2;
   font-family: var(--font-mission-serif), Georgia, serif;
   font-size: 1.5rem;
   line-height: 1.1;
 }
+.project-preview-desc {
+  -webkit-line-clamp: 3;
+}
 .project-preview-stack {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-family: var(--font-geist-mono), monospace;
   opacity: 0.75;
   @apply text-caption-1-medium;

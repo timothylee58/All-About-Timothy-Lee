@@ -16,26 +16,28 @@ export default function FlipText({ children }: { children: string }) {
   return (
     <motion.span
       className="flip-text"
-      aria-label={children}
       variants={parent}
       initial="hidden"
       whileInView="shown"
       viewport={{ once: false, margin: "0px 0px -20% 0px" }}
     >
-      {children.split(" ").map((word, w, words) => (
-        <span key={w} aria-hidden="true">
-          <span className="flip-word">
-            {[...word].map((ch, i) => (
-              <span className="flip-mask" key={i}>
-                <motion.span className="flip-letter" variants={letter}>
-                  {ch}
-                </motion.span>
-              </span>
-            ))}
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">
+        {children.split(" ").map((word, w, words) => (
+          <span key={w}>
+            <span className="flip-word">
+              {[...word].map((ch, i) => (
+                <span className="flip-mask" key={i}>
+                  <motion.span className="flip-letter" variants={letter}>
+                    {ch}
+                  </motion.span>
+                </span>
+              ))}
+            </span>
+            {w < words.length - 1 ? " " : null}
           </span>
-          {w < words.length - 1 ? " " : null}
-        </span>
-      ))}
+        ))}
+      </span>
     </motion.span>
   )
 }

@@ -32,21 +32,25 @@ function useSwap(from: string, to: string, active: boolean, enabled: boolean): s
 }
 
 function Role({ label, phonetic, enabled }: { label: string; phonetic: string; enabled: boolean }) {
-  const [active, setActive] = useState(false)
-  const text = useSwap(label, phonetic, active, enabled)
+  // Hover and focus are tracked apart so leaving with the pointer doesn't undo a swap the keyboard still holds.
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const text = useSwap(label, phonetic, hovered || focused, enabled)
   return (
     <span
       className="role-swap"
       tabIndex={enabled ? 0 : undefined}
-      aria-label={label}
-      onPointerEnter={() => setActive(true)}
-      onPointerLeave={() => setActive(false)}
-      onFocus={() => setActive(true)}
-      onBlur={() => setActive(false)}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
     >
-      {/* The sizer holds the width of the longer string so the line doesn't jump while typing. */}
+      {/* The real text, for assistive tech; the typed copy below is only decoration. */}
+      <span className="sr-only">{label}</span>
+      {/* Both strings are in the markup so CSS alone reserves the longer width where the swap runs: no jump after hydration. */}
       <span className="role-sizer" aria-hidden="true">
-        {enabled && phonetic.length > label.length ? phonetic : label}
+        <span className="role-short">{label}</span>
+        <span className="role-long">{phonetic.length > label.length ? phonetic : label}</span>
       </span>
       <span className="role-text" aria-hidden="true">
         {text}

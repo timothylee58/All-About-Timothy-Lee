@@ -10,24 +10,26 @@ export default function SiteFooter() {
           <p className="eyebrow">Mission complete</p>
           <p className="display curtain-title">Thanks for stopping by.</p>
           <p>{identity.status}</p>
-          <ul className="curtain-links">
-            <li>
-              <a href={"mailto:" + CONTACT_EMAIL}>Email</a>
-            </li>
-            <li>
-              <a href={socials[1].url} target="_blank" rel="noopener noreferrer">
-                LinkedIn<span className="sr-only"> (opens in new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a href={socials[0].url} target="_blank" rel="noopener noreferrer">
-                GitHub<span className="sr-only"> (opens in new tab)</span>
-              </a>
-            </li>
-            <li>
-              <a href="#intro">Back to top</a>
-            </li>
-          </ul>
+          <nav aria-label="Footer">
+            <ul className="curtain-links">
+              <li>
+                <a href={"mailto:" + CONTACT_EMAIL}>Email</a>
+              </li>
+              <li>
+                <a href={socials[1].url} target="_blank" rel="noopener noreferrer">
+                  LinkedIn<span className="sr-only"> (opens in new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href={socials[0].url} target="_blank" rel="noopener noreferrer">
+                  GitHub<span className="sr-only"> (opens in new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href="#intro">Back to top</a>
+              </li>
+            </ul>
+          </nav>
           <p className="curtain-fine">
             © {year} Timothy Lee Yung Yau · Built with Next.js, Tailwind CSS and Framer Motion
           </p>

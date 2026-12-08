@@ -1,18 +1,19 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useCallback, useSyncExternalStore } from "react"
 
 // Server and hydration render `false`, so effects that depend on this stay off until the client knows the real answer.
 export function useMediaQuery(query: string): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
+  // A new subscribe function on every render makes useSyncExternalStore unsubscribe and resubscribe on every commit.
+  const subscribe = useCallback(
+    (onChange: () => void) => {
       const mq = window.matchMedia(query)
       mq.addEventListener("change", onChange)
       return () => mq.removeEventListener("change", onChange)
     },
-    () => window.matchMedia(query).matches,
-    () => false,
+    [query],
   )
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false)
 }
 
 // 760px matches the breakpoint the mission/classic layouts already switch at.
@@ -30,13 +31,11 @@ export function useHoverEnabled(): boolean {
 }
 
 /** Current viewport height in px (800 on the server and during hydration). */
+const subscribeResize = (onChange: () => void) => {
+  window.addEventListener("resize", onChange)
+  return () => window.removeEventListener("resize", onChange)
+}
+
 export function useViewportHeight(): number {
-  return useSyncExternalStore(
-    (onChange) => {
-      window.addEventListener("resize", onChange)
-      return () => window.removeEventListener("resize", onChange)
-    },
-    () => window.innerHeight,
-    () => 800,
-  )
+  return useSyncExternalStore(subscribeResize, () => window.innerHeight, () => 800)
 }

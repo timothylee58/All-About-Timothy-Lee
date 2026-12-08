@@ -6,6 +6,9 @@ import { useMotionValueEvent, useScroll, useTransform } from "framer-motion"
 import type { ContributionDay } from "@/components/ui/contribution-skyline"
 import { useMotionEnabled, useViewportHeight } from "@/lib/use-media-query"
 
+// Below this window height the pinned card can't fit with its header and legend, so the page scrolls it normally.
+const MIN_PINNED_VIEWPORT = 560
+
 const Skyline = dynamic(() => import("@/components/ui/contribution-skyline"), { ssr: false })
 
 // `scrub` is only for the classic page, where the window scrolls. The mission recap shows this same component inside a panel
@@ -13,13 +16,23 @@ const Skyline = dynamic(() => import("@/components/ui/contribution-skyline"), { 
 export default function FlightLog({ days, scrub: scrubWanted = false }: { days: ContributionDay[] | null; scrub?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
-  const scrub = useMotionEnabled() && scrubWanted
   const viewport = useViewportHeight()
+  // Pinning only makes sense where the whole card fits under the sticky offset; on a short window it scrolls normally.
+  const scrub = useMotionEnabled() && scrubWanted && viewport >= MIN_PINNED_VIEWPORT
   const [progress, setProgress] = useState(0)
   // The track is tall and the skyline sticks inside it, so scrolling through the track plays the flat-to-3D morph.
   const { scrollYProgress } = useScroll({ target: root, offset: ["start 96px", "end end"] })
   const morph = useTransform(scrollYProgress, [0.04, 0.55], [0, 1], { clamp: true })
-  useMotionValueEvent(morph, "change", (v) => setProgress(Math.round(v * 200) / 200))
+  const quantise = (v: number) => Math.round(v * 200) / 200
+  useMotionValueEvent(morph, "change", (v) => {
+    if (scrub) setProgress(quantise(v))
+  })
+  // When scrubbing switches on (a window resize, say) pick up the current position without waiting for the next scroll event.
+  useEffect(() => {
+    if (!scrub) return
+    const id = requestAnimationFrame(() => setProgress(quantise(morph.get())))
+    return () => cancelAnimationFrame(id)
+  }, [scrub, morph])
 
   useEffect(() => {
     if (!root.current) return
@@ -46,7 +59,7 @@ export default function FlightLog({ days, scrub: scrubWanted = false }: { days: 
             palette="grape"
             progress={scrub ? progress : undefined}
             // The card is pinned at 6rem: leave room for its header and footer rows so the whole card fits on screen.
-            maxHeight={scrub ? Math.max(320, Math.min(620, viewport - 300)) : undefined}
+            maxHeight={scrub ? Math.max(160, Math.min(620, viewport - 300)) : undefined}
           />
         ) : (
           <p>{days ? "GitHub contribution calendar" : "Contribution Skyline · sample data"}</p>

@@ -50,15 +50,18 @@ export default function ScrollWords({ text }: { text: string }) {
 
   if (!enabled) return <>{text}</>
   return (
-    <span ref={ref} aria-label={text}>
-      {words.map((w, i) => (
-        <span key={i} aria-hidden="true">
-          <Word index={lineIndex[i] ?? 0} progress={scrollYProgress}>
-            {w}
-          </Word>
-          {i < words.length - 1 ? " " : null}
-        </span>
-      ))}
+    <span ref={ref} className="scroll-words">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => (
+          <span key={i}>
+            <Word index={lineIndex[i] ?? 0} progress={scrollYProgress}>
+              {w}
+            </Word>
+            {i < words.length - 1 ? " " : null}
+          </span>
+        ))}
+      </span>
     </span>
   )
 }
