@@ -30,12 +30,12 @@ export function useHoverEnabled(): boolean {
   return motion && pointer
 }
 
-/** Current viewport height in px (800 on the server and during hydration). */
 const subscribeResize = (onChange: () => void) => {
   window.addEventListener("resize", onChange)
   return () => window.removeEventListener("resize", onChange)
 }
 
+/** Current viewport height in px (800 on the server and during hydration). */
 export function useViewportHeight(): number {
   return useSyncExternalStore(subscribeResize, () => window.innerHeight, () => 800)
 }
