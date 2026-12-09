@@ -12,7 +12,7 @@ export default function Brand() {
         aria-hidden="true"
         unoptimized
       />
-      <span>Tmthy</span>
+      <span>Timothy Lee</span>
     </span>
   )
 }

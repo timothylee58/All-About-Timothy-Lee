@@ -403,10 +403,6 @@ export default function MissionShell({
                   if (!(e.target as HTMLElement).closest("button,a")) next()
                 }}
               >
-                <p className="eyebrow section-kicker">
-                  <span className="signal-light" />
-                  {identity.name}
-                </p>
                 <h1 className="display">
                   {landing[step].map((s, i) => (
                     <span key={s} className={i === landing[step].length - 1 ? "accent-line" : undefined}>
