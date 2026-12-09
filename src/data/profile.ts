@@ -84,6 +84,21 @@ export const experience = [
     ],
   },
   {
+    title: "SeKodLah TechHive Programme (Bootcamp)",
+    company: "Forest Interactive Foundation",
+    location: "Kuala Lumpur, MY",
+    start: "Apr 2026",
+    end: "May 2026",
+    source: "resume",
+    concurrent: true,
+    bullets: [
+      "Completed a 26-day technology bootcamp covering data analytics, UI/UX, cybersecurity, cloud, artificial intelligence and career readiness.",
+      "Presented learning on SQL, Python data preprocessing, data visualisation, Looker Studio and dashboard design.",
+      "Gained exposure to UI/UX foundations and Figma prototyping, Cloudflare security, WAF rules, virtual machines, disaster recovery and IAM.",
+      "Practised LLMs, RAG, agentic AI and AI governance through capstone work and a 40-hour hackathon.",
+    ],
+  },
+  {
     title: "Independent AI Engineer",
     company: "Self-directed",
     location: "Petaling Jaya, Malaysia",
