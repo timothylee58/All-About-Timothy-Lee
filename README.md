@@ -10,7 +10,7 @@ The mission titles use locally hosted Instrument Serif. Geist and Geist Mono car
 
 A year of activity as a GitHub-style heat map that folds up into an isometric 3D skyline. Canvas + React, no chart library. Built for my portfolio site (Next.js, TypeScript, Tailwind, shadcn/ui), and it lives in [`src/components/ui/contribution-skyline.tsx`](src/components/ui/contribution-skyline.tsx).
 
-[![Timothy Lee’s GitHub contribution skyline](https://mission-timothy.timothylee-lyy.workers.dev/skyline.svg)](https://mission-timothy.timothylee-lyy.workers.dev/classic#flight-log)
+[![Timothy Lee’s GitHub contribution skyline](https://timothyleeyungyau.site/skyline.svg)](https://timothyleeyungyau.site/classic#flight-log)
 
 The preview refreshes from my GitHub contribution calendar. Select it to explore the interactive skyline, inspect an individual day, or switch between the flat and 3D views.
 
@@ -22,7 +22,7 @@ cp .env.example .env.local   # optional settings for the live skyline and public
 npm run dev
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` once the production domain is chosen. It supplies the canonical URL, sitemap and portfolio demo destination.
+`NEXT_PUBLIC_SITE_URL` (set in `wrangler.jsonc`) is the production domain. It supplies the canonical URL, sitemap and portfolio demo destination.
 
 **Contribution data.** The server reads the public GitHub calendar for `timothylee58`. Setting an optional server-side `GITHUB_TOKEN` selects the GitHub GraphQL API. The interactive skyline labels sample data if the fetch fails. The README image returns an error on fetch failure so it never presents sample counts as real activity.
 
@@ -46,5 +46,5 @@ Let's connect.
 ## Socials
 
 - https://jomqr.my/yungyaulee
-[Live portfolio](https://mission-timothy.timothylee-lyy.workers.dev/)
+[Live portfolio](https://timothyleeyungyau.site/)
 
