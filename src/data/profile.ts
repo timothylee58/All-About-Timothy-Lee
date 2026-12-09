@@ -86,7 +86,7 @@ export const experience = [
   {
     title: "SeKodLah TechHive Programme (Bootcamp)",
     company: "Forest Interactive Foundation",
-    location: "Malaysia",
+    location: "Kuala Lumpur, MY",
     start: "Apr 2026",
     end: "May 2026",
     source: "resume",
