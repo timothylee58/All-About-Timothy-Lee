@@ -1,8 +1,8 @@
-# Tmthy
+# Timothy Lee
 
 An interactive portfolio for Timothy Lee Yung Yau. Pilot a capsule through Horizon for projects, Dusk for experience and Space for skills and AI safety. The mission index opens each section directly. The server-rendered portfolio is also available at `/classic`.
 
-![Tmthy landing screen with its illustrated orbit and flight capsule](docs/tmthy.webp)
+![Timothy Lee landing screen with its illustrated orbit and flight capsule](docs/tmthy.webp)
 
 The mission titles use locally hosted Instrument Serif. Geist and Geist Mono carry the interface and flight readouts. Portfolio facts and destinations live in `src/data`.
 
