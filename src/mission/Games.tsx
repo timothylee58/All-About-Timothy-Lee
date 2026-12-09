@@ -158,7 +158,7 @@ export function Compass({ onWin }: GameProps) {
     angle = useRef(0)
   const role = experience[round],
     target = (65 + round * 49) % 360,
-    arc = 28 - (10 * round) / 7
+    arc = 28 - (10 * round) / (experience.length - 1)
   useEffect(() => {
     if (result) return
     let frame = 0,
@@ -166,7 +166,7 @@ export function Compass({ onWin }: GameProps) {
     const tick = (now: number) => {
       if (last && !document.hidden)
         angle.current =
-          (angle.current + (Math.min(now - last, 60) / 1000) * (90 + (60 * round) / 7)) % 360
+          (angle.current + (Math.min(now - last, 60) / 1000) * (90 + (60 * round) / (experience.length - 1))) % 360
       last = now
       if (needle.current) needle.current.style.transform = "rotate(" + angle.current + "deg)"
       frame = requestAnimationFrame(tick)
@@ -182,7 +182,7 @@ export function Compass({ onWin }: GameProps) {
   }
   return (
     <div className="game-content">
-      <p className="eyebrow">Compass · Round {round + 1} / 8</p>
+      <p className="eyebrow">Compass · Round {round + 1} / {experience.length}</p>
       {result ? (
         <>
           <p role="status">{result}</p>
@@ -190,7 +190,7 @@ export function Compass({ onWin }: GameProps) {
           <Button
             className="mission-cta"
             onClick={() => {
-              if (round === 7) onWin()
+              if (round === experience.length - 1) onWin()
               else {
                 setRound(round + 1)
                 setResult("")
@@ -198,7 +198,7 @@ export function Compass({ onWin }: GameProps) {
               }
             }}
           >
-            {round === 7 ? "Complete mission" : "Next role"}
+            {round === experience.length - 1 ? "Complete mission" : "Next role"}
           </Button>
         </>
       ) : (
