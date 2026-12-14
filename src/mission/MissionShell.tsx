@@ -594,6 +594,14 @@ export default function MissionShell({
                   {label}
                 </Button>
               ))}
+              <ButtonLink
+                href="/resume"
+                variant="secondary"
+                className="h-12 justify-between"
+                trailingIcon={RiArrowRightLine}
+              >
+                Resume
+              </ButtonLink>
             </div>
           </dialog>
         </main>
