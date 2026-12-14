@@ -6,10 +6,19 @@ import { Chips } from "@/mission/PortfolioCards"
 import { CONTACT_EMAIL, LINKEDIN_URL, socials } from "@/data/site"
 import { RESUME_PDF, resume } from "@/data/resume"
 
+const title = "Resume — " + resume.name
+const description = resume.headline + ". " + resume.summary.slice(0, 140) + "…"
 export const metadata: Metadata = {
-  title: "Resume — " + resume.name,
-  description: resume.headline + ". " + resume.summary.slice(0, 140) + "…",
+  title,
+  description,
   alternates: { canonical: "/resume" },
+  openGraph: {
+    title,
+    description,
+    type: "profile",
+    images: [{ url: "/mission/key-visual.jpg", width: 1200, height: 630, alt: title }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/mission/key-visual.jpg"] },
 }
 
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
