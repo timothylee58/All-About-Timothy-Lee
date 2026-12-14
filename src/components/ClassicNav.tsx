@@ -1,13 +1,22 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { RiSunLine, RiMoonLine } from "@remixicon/react"
 import { Button } from "@/components/base/buttons/button"
 import Brand from "@/components/Brand"
 import { useScrolled } from "@/lib/use-scrolled"
 
-export default function ClassicNav({ allowed, onEnter }: { allowed?: boolean; onEnter?: () => void }) {
+export default function ClassicNav({
+  allowed,
+  onEnter,
+  anchorBase = "",
+}: {
+  allowed?: boolean
+  onEnter?: () => void
+  anchorBase?: string
+}) {
   const router = useRouter()
   const scrolled = useScrolled()
   const [dark, setDark] = useState(false),
@@ -44,9 +53,10 @@ export default function ClassicNav({ allowed, onEnter }: { allowed?: boolean; on
     <header className="classic-nav" data-scrolled={scrolled}>
       <Brand />
       <nav aria-label="Classic portfolio">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href={anchorBase + "#projects"}>Projects</a>
+        <a href={anchorBase + "#about"}>About</a>
+        <Link href="/resume">Resume</Link>
+        <a href={anchorBase + "#contact"}>Contact</a>
       </nav>
       <Button
         aria-label="Toggle color theme"
