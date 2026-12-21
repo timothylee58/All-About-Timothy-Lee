@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { DirectionProvider } from "@/components/foundations/direction/direction"
 import { CONTACT_EMAIL, identity, LINKS_PAGE_URL, SITE_URL, socials } from "@/data/site"
-import { certifications, education, honour, languages, skillGroups } from "@/data/profile"
+import { achievements, certifications, education, honour, languages, skillGroups } from "@/data/profile"
 import "./globals.css"
 
 const GeistSans = localFont({
@@ -60,7 +60,7 @@ const person = {
     { "@type": "CollegeOrUniversity", name: education[0].school },
     { "@type": "HighSchool", name: education[2].school },
   ],
-  award: [honour],
+  award: [honour, ...achievements.map((a) => a.title + ", " + a.event)],
   knowsLanguage: languages.map((l) => l.split(" (")[0]),
   knowsAbout: skillGroups.flatMap((g) => g.items),
   hasCredential: certifications.map((name) => ({ "@type": "EducationalOccupationalCredential", name })),

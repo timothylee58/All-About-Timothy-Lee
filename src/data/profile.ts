@@ -143,6 +143,48 @@ export const education = [
 
 export const honour = "The Star Education Fund/MSU Presidential Scholarship"
 
+export const achievements = [
+  {
+    title: "Champion",
+    result: "1st place, Team 2",
+    event: "Chubb AI-Powered Hackathon 2026",
+    issuer: "Chubb Engineering Center Malaysia and Training.Com Asia",
+    date: "15 December 2026",
+    location: "Kuala Lumpur",
+    href: "/certificates/chubb-ai-hackathon-2026-champion.pdf",
+    image: "/certificates/chubb-ai-hackathon-2026-champion.webp",
+    width: 1075,
+    height: 1521,
+    alt: "Certificate of Achievement: Team 2 named Champion at the Chubb AI-Powered Hackathon 2026",
+  },
+  {
+    title: "Certificate of participation",
+    result: "Participant",
+    event: "Chubb AI-Powered Hackathon 2026",
+    issuer: "Chubb Engineering Center Malaysia and Training.Com Asia",
+    date: "15 December 2026",
+    location: "Kuala Lumpur",
+    href: "/certificates/chubb-ai-hackathon-2026-participation.pdf",
+    image: "/certificates/chubb-ai-hackathon-2026-participation.webp",
+    width: 1521,
+    height: 1075,
+    alt: "Certificate of Participation for the Chubb AI-Powered Hackathon 2026",
+  },
+  {
+    title: "Certificate of achievement",
+    result: "Verdant: Expert Knowledge Transfer for Building Operations",
+    event: "2026 Tencent Cloud Hackathon, AI Agent Track (Singapore)",
+    issuer: "Tencent Cloud",
+    date: "4 December 2026",
+    location: "Singapore",
+    href: "/certificates/tencent-cloud-hackathon-2026-singapore.webp",
+    image: "/certificates/tencent-cloud-hackathon-2026-singapore.webp",
+    width: 1180,
+    height: 1666,
+    alt: "Tencent Cloud Hackathon AI Agent Track (Singapore) certificate of achievement, certificate number SPC-TCHAA-26110739",
+  },
+]
+
 export const certifications = [
   "Claude 101",
   "AI untuk Rakyat (Rakyat Digital)",

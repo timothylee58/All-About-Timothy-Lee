@@ -10,15 +10,17 @@ import {
   RiWhatsappLine,
   RiMailLine,
 } from "@remixicon/react"
+import Image from "next/image"
 import { ButtonLink } from "@/components/base/buttons/button"
 import ChipField from "@/components/ChipField"
-import { projects, type Project } from "@/data/projects"
+import { projectBySlug, type Project } from "@/data/projects"
 import { CONTACT_EMAIL, LINKS_PAGE_URL, socials } from "@/data/site"
 import {
   experience,
   skillGroups,
   education,
   honour,
+  achievements,
   certifications,
   waysOfWorking,
 } from "@/data/profile"
@@ -100,7 +102,7 @@ export function RoleCard({ role }: { role: (typeof experience)[number] }) {
       {role.bullets.map((b) => (
         <p key={b}>{b}</p>
       ))}
-      {role.title === "Software Engineer" && <ProjectCard project={projects[7]} compact />}
+      {role.title === "Software Engineer" && <ProjectCard project={projectBySlug("oddle-slackbot")} compact />}
     </article>
   )
 }
@@ -115,6 +117,37 @@ export function Skills({ highlight = false }: { highlight?: boolean }) {
   // The spring highlight is a classic-page effect; the mission recap renders this same component without it.
   return highlight ? <ChipField>{groups}</ChipField> : <div className="card-grid">{groups}</div>
 }
+export function Achievements({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={compact ? "grid gap-4" : "grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3"}>
+      {achievements.map((a) => (
+        <article key={a.href} className="paper-card p-5 grid content-start gap-3">
+          {!compact && (
+            <Image
+              src={a.image}
+              alt={a.alt}
+              width={a.width}
+              height={a.height}
+              unoptimized
+              className="h-auto w-full rounded-xl border border-border"
+            />
+          )}
+          <h4 className="text-title-2-medium">
+            {a.title} · {a.result}
+          </h4>
+          <p className="text-body-regular">
+            {a.event} · {a.date} · {a.location}
+          </p>
+          <p className="text-body-regular text-text-secondary">{a.issuer}</p>
+          <div>
+            <External href={a.href} label="View certificate" name={a.title} />
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
 export function Credentials() {
   return (
     <div className="grid gap-4">
