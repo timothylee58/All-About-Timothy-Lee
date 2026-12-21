@@ -96,6 +96,20 @@ export const projects: Project[] = [
     source: "repo",
   },
   {
+    slug: "switchboard",
+    title: "Switchboard",
+    descriptor: "Governed multi-agent orchestration framework.",
+    bullets: [
+      "Supervisor-delegation agents run behind a governance layer with human-in-the-loop approval gates and audit logs.",
+      "An eval harness, LangSmith observability and GitHub Actions CI keep it honest. 15 of 15 tests pass.",
+    ],
+    stack: ["LangGraph", "Next.js 15"],
+    liveUrl: "https://switchboard.timothylee-lyy.workers.dev",
+    repoUrl: null,
+    featured: true,
+    source: "resume",
+  },
+  {
     slug: "vidstega",
     title: "VidStega",
     descriptor: "Video steganography with error correction.",
@@ -125,7 +139,7 @@ export const projects: Project[] = [
       "Automated delivery alerts across Malaysia, Singapore and Hong Kong. Redis TTL caching cut external API calls by 60%, with exponential backoff and fallback to stale data.",
     ],
     stack: ["Node.js", "Express", "Slack Web API", "node-cron", "Redis"],
-    liveUrl: "https://slackbot-weather-production.up.railway.app/",
+    liveUrl: "https://slackbot-project-iu6tsq.fly.dev",
     repoUrl: "https://github.com/timothylee58/SlackBot-Project",
     featured: false,
     source: "resume",
@@ -142,3 +156,9 @@ export const projects: Project[] = [
     source: "repo",
   },
 ]
+
+export function projectBySlug(slug: string): Project {
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) throw new Error("Unknown project: " + slug)
+  return project
+}

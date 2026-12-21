@@ -1,6 +1,6 @@
 import FlipText from "@/components/FlipText"
 import { experience, languages, threats } from "@/data/profile"
-import { RoleCard, Education, Credentials, Skills, Chips } from "@/mission/PortfolioCards"
+import { Achievements, RoleCard, Education, Credentials, Skills, Chips } from "@/mission/PortfolioCards"
 export default function About() {
   const companies = [...new Set(experience.map((r) => r.company).reverse())]
   return (
@@ -23,6 +23,8 @@ export default function About() {
         ))}
         <h3 className="text-title-1-medium">Education & honours</h3>
         <Education />
+        <h3 className="text-title-1-medium">Achievements</h3>
+        <Achievements />
       </section>
       <section id="skills" className="classic-section">
         <p className="eyebrow">Space</p>

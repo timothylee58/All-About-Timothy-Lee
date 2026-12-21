@@ -4,10 +4,10 @@ import { useState } from "react"
 import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react"
 import { Button } from "@/components/base/buttons/button"
 import { worlds } from "@/data/mission"
-import { projects } from "@/data/projects"
+import { projectBySlug, projects } from "@/data/projects"
 import { experience, languages } from "@/data/profile"
 import { socials } from "@/data/site"
-import { Chips, Credentials, External, ProjectCard, RoleCard, Skills } from "./PortfolioCards"
+import { Achievements, Chips, Credentials, External, ProjectCard, RoleCard, Skills } from "./PortfolioCards"
 
 export function Recap({
   world,
@@ -48,12 +48,13 @@ export function Recap({
       </div>,
       <div key="proof">
         <p>Redis TTL caching cut external API calls by 60% · 6+ months, zero downtime on Render.</p>
-        <ProjectCard project={projects[7]} compact />
+        <ProjectCard project={projectBySlug("oddle-slackbot")} compact />
       </div>,
       <External key="linkedin" href={socials[1].url} label="Timothy Lee Yung Yau · career" />,
     ],
     [
       <Skills key="skills" />,
+      <Achievements key="achievements" compact />,
       <Credentials key="credentials" />,
       <Chips key="languages" items={languages} />,
     ],
