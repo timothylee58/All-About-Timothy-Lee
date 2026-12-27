@@ -1,9 +1,35 @@
 "use client"
 
-import { useRef, useState } from "react"
-import { RiFileCopyLine, RiCheckLine, RiDownloadLine } from "@remixicon/react"
+import { useEffect, useRef, useState } from "react"
+import {
+  RiArrowLeftLine,
+  RiArrowRightUpLine,
+  RiCheckLine,
+  RiDownloadLine,
+  RiFacebookCircleLine,
+  RiFileCopyLine,
+  RiGithubLine,
+  RiInstagramLine,
+  RiLinkedinBoxLine,
+  RiSnapchatLine,
+  RiSpotifyLine,
+  RiThreadsLine,
+  RiWhatsappLine,
+} from "@remixicon/react"
 import { Button, ButtonLink } from "@/components/base/buttons/button"
 import { CONTACT_EMAIL, LINKEDIN_URL, socials } from "@/data/site"
+import Postbox from "./Postbox"
+
+const socialIcons: Record<string, typeof RiGithubLine> = {
+  GitHub: RiGithubLine,
+  LinkedIn: RiLinkedinBoxLine,
+  Instagram: RiInstagramLine,
+  Threads: RiThreadsLine,
+  Facebook: RiFacebookCircleLine,
+  Spotify: RiSpotifyLine,
+  Snapchat: RiSnapchatLine,
+  WhatsApp: RiWhatsappLine,
+}
 
 const vcard = [
   "BEGIN:VCARD",
@@ -18,7 +44,12 @@ const vcard = [
 
 export default function Contact() {
   const [copied, setCopied] = useState<"idle" | "copied" | "manual">("idle")
-  const address = useRef<HTMLAnchorElement>(null)
+  const address = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (copied !== "copied") return
+    const timer = window.setTimeout(() => setCopied("idle"), 2600)
+    return () => window.clearTimeout(timer)
+  }, [copied])
   async function copy() {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL)
@@ -34,11 +65,14 @@ export default function Contact() {
     }
   }
   return (
-    <section className="mk-contact">
+    <section className="mk-contact" aria-label="Contact details">
       <div className="mk-email">
-        <h2>Write to me</h2>
-        <a className="mk-address" dir="ltr" ref={address} href={"mailto:" + CONTACT_EMAIL}>
-          {CONTACT_EMAIL}
+        <a className="mk-mail" href={"mailto:" + CONTACT_EMAIL}>
+          <Postbox />
+          <h2>Write to me</h2>
+          <span className="mk-address" dir="ltr" ref={address}>
+            {CONTACT_EMAIL}
+          </span>
         </a>
         <div className="mk-contact-actions">
           <Button
@@ -67,21 +101,41 @@ export default function Contact() {
         </p>
       </div>
       <div className="mk-feed">
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <filter id="mk-ink-edge" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" seed="7" />
+              <feDisplacementMap
+                in="SourceGraphic"
+                scale="3"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
         <div className="mk-slot" aria-hidden="true" />
         <article className="mk-slip" aria-label="Contact slip">
           <div className="mk-slip-head">
             <span>Midnight Mamak</span>
             <span>Contact slip</span>
           </div>
-          <h2>Timothy Lee</h2>
+          <h2>Socials</h2>
           <ul>
             {socials.map((s) => (
               <li key={s.platform}>
-                <a href={s.url} target="_blank" rel="noreferrer">
+                <ButtonLink
+                  variant="ghost"
+                  className="mk-social"
+                  leadingIcon={socialIcons[s.platform]}
+                  trailingIcon={RiArrowRightUpLine}
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <span>{s.platform}</span>
-                  <i aria-hidden="true" />
-                  <span>{s.handle}</span>
-                </a>
+                  <bdi dir="auto">{s.handle}</bdi>
+                </ButtonLink>
               </li>
             ))}
           </ul>
@@ -90,6 +144,14 @@ export default function Contact() {
           </p>
         </article>
       </div>
+      <ButtonLink
+        href="/"
+        variant="ghost"
+        className="mk-return mk-inline"
+        leadingIcon={RiArrowLeftLine}
+      >
+        Back to the mamak
+      </ButtonLink>
     </section>
   )
 }

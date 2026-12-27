@@ -1,13 +1,25 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import { RiArrowLeftLine, RiArrowRightLine, RiPassportLine, RiCheckLine } from "@remixicon/react"
 import { Button } from "@/components/base/buttons/button"
-import { passes } from "@/data/passes"
+import { passes, type Pass } from "@/data/passes"
 
 const storageKey = "midnight-mamak:stamps:v1"
 const spreads = Math.ceil(passes.length / 2)
 const byNumber = (n: number) => String(n).padStart(2, "0")
+
+function passLabels(pass: Pass) {
+  switch (pass.kind) {
+    case "certificate":
+      return { heading: pass.result, link: pass.linkLabel }
+    case "build":
+      return { heading: "Hackathon build", link: "View project" }
+    case "registration":
+      return { heading: "Event registration", link: "Event on Luma" }
+  }
+}
 
 export default function Passes() {
   const [page, setPage] = useState(0)
@@ -101,20 +113,46 @@ export default function Passes() {
         </div>
         {passes.slice(page * 2, page * 2 + 2).map((p, i) => {
           const isStamped = stamps.includes(p.name)
+          const labels = passLabels(p)
           return (
             <article key={p.name} className="mk-leaf">
               <div className="mk-ticket">
                 <div className="mk-ticket-top">
-                  <span>{p.kind === "build" ? "Hackathon build" : "Event registration"}</span>
+                  <span>{labels.heading}</span>
                   <span>{byNumber(page * 2 + i + 1)}</span>
                 </div>
                 <h2>{p.name}</h2>
                 <p className="mk-ticket-date">{p.detail}</p>
-                <p className="mk-organisers">Organised by <strong>{p.organisers}</strong></p>
+                <p className="mk-organisers">
+                  Organised by <strong>{p.organisers}</strong>
+                </p>
                 {p.project && (
                   <p className="mk-notes">
                     <b>{p.project}</b> — {p.note}
                   </p>
+                )}
+                {p.kind === "certificate" && (
+                  <div className="mk-pass-certificates">
+                    {p.documents.map(({ certificate, label }) => (
+                      <a
+                        key={certificate.href}
+                        href={certificate.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Image
+                          src={certificate.image}
+                          alt=""
+                          width={certificate.width}
+                          height={certificate.height}
+                          unoptimized
+                        />
+                        <span className="mk-inline">{label}</span>
+                        {p.documents.length === 1 && <small>Issued {certificate.date}</small>}
+                        <span className="sr-only"> for {p.name}</span>
+                      </a>
+                    ))}
+                  </div>
                 )}
                 {p.posts && (
                   <div className="mk-pass-posts">
@@ -141,7 +179,7 @@ export default function Passes() {
                 )}
                 <footer>
                   <a className="mk-inline" href={p.url} target="_blank" rel="noreferrer">
-                    {p.kind === "build" ? "View project" : "Event on Luma"}
+                    {labels.link}
                   </a>
                   <Button
                     variant="ghost"
@@ -160,7 +198,7 @@ export default function Passes() {
       </div>
       <noscript>
         <ol>
-          {passes.map((p) => (
+          {passes.slice(2).map((p) => (
             <li key={p.url}>
               <a className="mk-inline" href={p.url}>
                 {p.name}

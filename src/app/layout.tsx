@@ -39,7 +39,7 @@ const fraunces = localFont({
   fallback: ["Georgia", "serif"],
 })
 
-const title = "Timothy Lee — Midnight Mamak"
+const title = "Timothy Lee"
 const description =
   "Pull up a chair. Explore Timothy Lee’s projects, work history and hackathon passes over roti canai and teh tarik."
 const preview = "/mamak/midnight-mamak.jpg"

@@ -143,8 +143,8 @@ export const education = [
 
 export const honour = "The Star Education Fund/MSU Presidential Scholarship"
 
-export const achievements = [
-  {
+export const certificates = {
+  chubbChampion: {
     title: "Champion",
     result: "1st place, Team 2",
     event: "Chubb AI-Powered Hackathon 2026",
@@ -157,7 +157,7 @@ export const achievements = [
     height: 1521,
     alt: "Certificate of Achievement: Team 2 named Champion at the Chubb AI-Powered Hackathon 2026",
   },
-  {
+  chubbParticipation: {
     title: "Certificate of participation",
     result: "Participant",
     event: "Chubb AI-Powered Hackathon 2026",
@@ -170,7 +170,7 @@ export const achievements = [
     height: 1075,
     alt: "Certificate of Participation for the Chubb AI-Powered Hackathon 2026",
   },
-  {
+  tencentCloud: {
     title: "Certificate of achievement",
     result: "Verdant: Expert Knowledge Transfer for Building Operations",
     event: "2026 Tencent Cloud Hackathon, AI Agent Track (Singapore)",
@@ -183,7 +183,9 @@ export const achievements = [
     height: 1666,
     alt: "Tencent Cloud Hackathon AI Agent Track (Singapore) certificate of achievement, certificate number SPC-TCHAA-26110739",
   },
-]
+}
+
+export const achievements = Object.values(certificates)
 
 export const certifications = [
   "Claude 101",

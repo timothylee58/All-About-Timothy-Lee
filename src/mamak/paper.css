@@ -279,8 +279,7 @@
     }
   }
 }
-.mk-list i,
-.mk-contact li i {
+.mk-list i {
   border-block-end: 2px dotted var(--rule);
   flex: 1 1 auto;
   margin-block-end: 0.25em;
@@ -509,44 +508,104 @@
   }
 }
 
-/* Let the contact links be the second printout from the table. */
+/* The stationery stays in view while the long social receipt scrolls. */
 .mk-contact {
   margin-block-start: 2.5rem;
+  row-gap: 2rem;
   & .mk-email {
-    padding-block-start: 1.5rem;
+    padding-block-start: 0.5rem;
+  }
+  & .mk-mail {
+    display: block;
+    inline-size: min(100%, 24rem);
+    & h2 {
+      margin-block-start: 1rem;
+    }
+    &:is(:hover, :focus-visible) .mk-address {
+      text-decoration-thickness: 0.14em;
+    }
   }
   & .mk-address {
     display: inline-block;
-    margin-block: 1rem 1.5rem;
+    margin-block: 0.75rem 1.25rem;
     overflow-wrap: anywhere;
     @apply text-title-2-medium;
   }
   & .mk-slip {
-    transform: rotate(1deg);
+    transform: rotate(0.65deg);
   }
   & .mk-slip h2 {
-    margin-block-end: 0.75rem;
+    margin-block-end: 1rem;
   }
   & ul {
-    border-block-end: 1px dashed var(--rule);
-    padding-block-end: 0.5rem;
-  }
-  & li a {
-    display: flex;
-    min-block-size: 2.75rem;
+    display: grid;
     gap: 0.625rem;
-    align-items: baseline;
-    padding-block: 0.5625rem;
-    @apply text-body-medium;
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+    border-block-end: 1px dashed var(--rule);
+    padding-block-end: 1.25rem;
+  }
+  & li {
+    min-inline-size: 0;
+  }
+  & .mk-social {
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 4.25rem;
+    justify-content: start;
+    gap: 0.875rem;
+    padding: 0.75rem 1.125rem;
+    white-space: normal;
+    overflow: visible;
+    color: var(--color-press-ink);
+    transition: color 150ms ease;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 2px solid var(--color-press-ink);
+      border-radius: 0.75rem 0.875rem 0.625rem 0.875rem;
+      filter: url(#mk-ink-edge);
+      transition: background-color 150ms ease;
     }
-    & span:last-child {
-      text-align: end;
-      @apply text-body-2-regular;
-      font-family: var(--mono);
+    & > svg:first-child {
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      transition: rotate 200ms ease;
+    }
+    & > span {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      text-align: start;
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      padding: 0;
+      @apply text-caption-1-semibold;
+    }
+    & bdi {
+      @apply text-title-2-semibold;
+      font-family: var(--press);
       overflow-wrap: anywhere;
+    }
+    & > svg:last-child {
+      margin-inline-start: auto;
+      transition: transform 200ms ease;
+    }
+    &:is(:hover, :focus-visible, :active) {
+      color: var(--color-press-roll);
+      outline-color: var(--color-press-ink);
+      &::before {
+        background-color: var(--color-press-ink);
+      }
+      & > svg:first-child {
+        rotate: -8deg;
+      }
+      & > svg:last-child {
+        transform: translate(0.125rem, -0.125rem);
+      }
     }
   }
   & .mk-thanks {
@@ -556,6 +615,12 @@
     font-style: italic;
     text-align: center;
   }
+  & .mk-return {
+    grid-column: 1 / -1;
+    justify-self: center;
+    @apply text-headline-semibold;
+    font-family: var(--press);
+  }
 }
 .mk-contact-actions {
   display: flex;
@@ -563,6 +628,79 @@
   flex-wrap: wrap;
   & a:hover {
     background: var(--faint);
+  }
+}
+.mk-postbox {
+  inline-size: min(100%, 26rem);
+  block-size: auto;
+  overflow: visible;
+  & .mk-letter-one, & .mk-letter-two {
+    animation: mk-letter-drift 4.5s ease-in-out infinite;
+  }
+  & .mk-letter-two {
+    animation-delay: -2s;
+  }
+  & .mk-letter-slot, & .mk-paper-plane, & .mk-wings {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.mk-mail:is(:hover, :focus-visible) {
+  & .mk-letter-slot { transform: translateY(-18px) rotate(-7deg); }
+  & .mk-paper-plane { transform: translate(14px, -8px) rotate(-7deg); }
+  & .mk-post-route { animation: mk-post-route 800ms linear infinite; }
+  & .mk-wings { animation: mk-flutter 550ms ease-in-out infinite alternate; }
+}
+@keyframes mk-flutter {
+  to { transform: scaleY(0.52) scaleX(1.05); }
+}
+@keyframes mk-post-route {
+  to { stroke-dashoffset: -18; }
+}
+@keyframes mk-letter-drift {
+  50% { transform: translate(3px, -7px); }
+}
+@media (min-width: 761px) and (min-height: 600px) {
+  .mk-contact .mk-email {
+    position: sticky;
+    inset-block-start: 2rem;
+  }
+}
+@media (max-width: 760px) {
+  .mk-contact .mk-postbox {
+    inline-size: min(62vw, 15rem);
+    margin-inline: auto;
+  }
+  .mk-contact .mk-email {
+    text-align: center;
+  }
+  .mk-contact .mk-mail {
+    margin-inline: auto;
+  }
+  .mk-contact-actions {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px), (min-width: 761px) and (max-width: 900px) {
+  .mk-contact .mk-social {
+    gap: 0.625rem;
+    padding-inline: 0.875rem;
+    & bdi {
+      @apply text-headline-semibold;
+    }
+    & > svg:first-child {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+    }
+  }
+}
+@media (max-width: 375px) {
+  .mk-contact .mk-slip {
+    margin-inline: 0.5rem;
+  }
+  .mk-contact .mk-social > svg:last-child {
+    display: none;
   }
 }
 @keyframes mk-feed {
@@ -715,6 +853,51 @@
   & .mk-notes {
     max-width: 32ch;
     margin-block-start: 1.25rem;
+  }
+  & .mk-pass-certificates {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+    margin-block: auto 0;
+    padding-block-start: 1rem;
+    & a {
+      @apply text-body-2-medium;
+      display: grid;
+      justify-items: start;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+    & img {
+      block-size: 4rem;
+      inline-size: auto;
+      box-shadow: 0 0.125rem 0.25rem var(--rule);
+      rotate: -3deg;
+      transition: transform 180ms ease-out;
+    }
+    & a:nth-child(even) img {
+      rotate: 3deg;
+    }
+    & a:is(:hover, :focus-visible) img {
+      transform: translateY(-0.25rem) scale(1.08);
+    }
+    & a:only-child {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.25rem 1rem;
+      & img {
+        grid-row: 1 / 3;
+      }
+      & .mk-inline {
+        align-self: end;
+      }
+      & small {
+        @apply text-caption-1-regular;
+        color: var(--color-text-secondary);
+      }
+    }
+  }
+  & .mk-pass-certificates + footer {
+    margin-block-start: 0;
   }
   & footer {
     margin-block-start: auto;
@@ -1107,9 +1290,6 @@
   .mk-rail button .mk-stop {
     margin-block-end: 0.225rem;
   }
-  .mk-contact li a span:last-child {
-    @apply text-caption-1-regular;
-  }
 }
 @media (max-width: 375px) {
   .mk-mast nav a {
@@ -1118,12 +1298,8 @@
   .mk-contact .mk-address {
     @apply text-body-medium;
   }
-  .mk-slip-head,
-  .mk-contact li a {
+  .mk-slip-head {
     @apply text-caption-1-medium;
-  }
-  .mk-contact li a {
-    gap: 0.375rem;
   }
   .mk-ticket {
     padding: 1rem;
@@ -1139,6 +1315,12 @@
   }
   .mk-ticket footer {
     padding-block-start: 0.5rem;
+  }
+  .mk-ticket .mk-pass-certificates {
+    column-gap: 0.75rem;
+    & a {
+      @apply text-caption-1-medium;
+    }
   }
   .mk-rail button {
     font-size: 0.7rem;

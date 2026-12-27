@@ -12,7 +12,7 @@ import { Vignette } from "./Illustration"
 const pages = {
   projects: { art: "laptop", line: "Pick a project from the menu. I’ll print you a receipt." },
   journey: { art: "merdeka", line: "From setting up restaurant tills to writing software. Pick a stop." },
-  passes: { art: "leftPass", line: "A scrapbook of hackathon builds and event passes." },
+  passes: { art: "leftPass", line: "A scrapbook of projects, certificates and event passes." },
   "after-hours": { art: "mug", line: "One last order before the shutters come down." },
   contact: { art: "printer", line: "Got something in mind? Pull up a chair." },
 } as const
@@ -37,7 +37,6 @@ export default function ChapterPage({ chapter, children }: { chapter: Chapter; c
               href={"/" + c.id}
               key={c.id}
               aria-current={chapter.id === c.id ? "page" : undefined}
-              aria-label={c.title}
             >
               <Brush />
               <span className="mk-long">{c.label}</span>

@@ -1,15 +1,25 @@
+import { certificates } from "./profile"
 import { projects } from "./projects"
 
-type Pass = {
+type Certificate = (typeof certificates)[keyof typeof certificates]
+
+export type Pass = {
   name: string
   organisers: string
   detail: string
-  kind: "build" | "registration"
   url: string
   project?: string
   note?: string
   posts?: { label: string; activity: string }[]
-}
+} & (
+  | { kind: "build" | "registration" }
+  | {
+      kind: "certificate"
+      result: string
+      linkLabel: string
+      documents: { certificate: Certificate; label: string }[]
+    }
+)
 
 // A linked build and an event registration are different kinds of evidence.
 // Public event listings only. No personal ticket URLs, check-in codes or attendee data.
@@ -26,11 +36,44 @@ function build(name: string, detail: string, slug: string, organisers: string): 
     note: project.descriptor,
   }
 }
-function registration(name: string, detail: string, event: string, organisers: string, posts?: Pass["posts"]): Pass {
+function registration(
+  name: string,
+  detail: string,
+  event: string,
+  organisers: string,
+  posts?: Pass["posts"],
+): Pass {
   return { name, organisers, posts, detail, kind: "registration", url: "https://luma.com/" + event }
 }
 
-export const passes = [
+export const passes: Pass[] = [
+  {
+    kind: "certificate",
+    name: certificates.chubbChampion.event,
+    result: certificates.chubbChampion.result,
+    detail: "15 Dec 2026 · Kuala Lumpur",
+    organisers: certificates.chubbChampion.issuer,
+    project: "Café Cover",
+    note: "Insurance quotes for small café owners.",
+    documents: [
+      { certificate: certificates.chubbChampion, label: "Champion PDF" },
+      { certificate: certificates.chubbParticipation, label: "Participation PDF" },
+    ],
+    linkLabel: "My LinkedIn recap",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7539352017656295424/",
+  },
+  {
+    kind: "certificate",
+    name: "Tencent Cloud Hackathon 2026",
+    result: "AI Agent Track",
+    detail: "Singapore",
+    organisers: "Tencent Cloud and AI Singapore",
+    project: "Verdant",
+    note: "Expert knowledge transfer for building operations.",
+    documents: [{ certificate: certificates.tencentCloud, label: "Certificate of achievement" }],
+    linkLabel: "Organiser’s LinkedIn post",
+    url: "https://www.linkedin.com/posts/ai-can-do-it-tencent-cloud-hackathon-ugcPost-7524026254858207232-eeYX/",
+  },
   build("Meta Global AI Developer Hackathon", "Indie track", "rojak-lingo", "Meta"),
   build("Kiroween", "2026", "necrolegacy", "Kiro"),
   registration(
@@ -47,12 +90,7 @@ export const passes = [
     "Sherry Jiang, Adlin Zainal, Saad Hamid, AI Evenings, Ivan Leo, Thor Schaeff",
     [{ label: "View on LinkedIn", activity: "7537076358242353152" }],
   ),
-  registration(
-    "Road to DevFest Buildathon",
-    "29 Nov 2026",
-    "div5uj6f",
-    "GDG George Town",
-  ),
+  registration("Road to DevFest Buildathon", "29 Nov 2026", "div5uj6f", "GDG George Town"),
   registration(
     "Mini-Hack: How Many Waze to Get Navigation Right",
     "20 Nov 2026",
