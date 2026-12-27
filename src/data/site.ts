@@ -1,7 +1,10 @@
 export const GITHUB_LOGIN = "timothylee58"
 export const CONTACT_EMAIL = "timothylee_lyy@hotmail.com"
 export const LINKS_PAGE_URL = "https://jomqr.my/yungyaulee"
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || null
+// Worker runtime variables aren't available when Next builds the client and sitemap.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NODE_ENV === "production" ? "https://timothyleeyungyau.site" : null)
 export const socials = [
   {
     platform: "GitHub",

@@ -32,7 +32,13 @@ cp .env.example .env.local   # optional settings for the live skyline and public
 npm run dev
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` once the production domain is chosen. It supplies the canonical URL, sitemap and portfolio demo destination.
+Production builds default to `https://timothyleeyungyau.site` for canonical links, the sitemap and the portfolio demo. Set `NEXT_PUBLIC_SITE_URL` to override this locally.
+
+### Publishing the site
+
+Push to GitHub `main` and follow the **Workers Builds: mission-timothy** check on that commit. Cloudflare handles the release. To redeploy, retry the latest main build in Cloudflare. Avoid starting a second manual deployment.
+
+Wrangler checks the Workers Builds branch and commit against the packaged build ID and GitHub's current `main` before publishing. If GitHub is unreachable or the commit has changed, deployment stops. Verify the release by comparing [BUILD_ID](https://timothyleeyungyau.site/BUILD_ID) with the full commit SHA.
 
 **Contribution data.** The server reads the public GitHub calendar for `timothylee58`. Setting an optional server-side `GITHUB_TOKEN` selects the GitHub GraphQL API. The interactive skyline labels sample data if the fetch fails. The README image returns an error on fetch failure so it never presents sample counts as real activity.
 
