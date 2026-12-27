@@ -10,6 +10,8 @@ export type Project = {
   repoUrl: string | null
   featured: boolean
   source: "resume" | "repo"
+  /** Optional screenshot (path under /public) for the floating preview window. Falls back to a text card. */
+  preview?: string
 }
 
 export const projects: Project[] = [
@@ -51,7 +53,7 @@ export const projects: Project[] = [
       "Test MAE was 706 riders/day against 1,748 for yesterday’s value, about 60% lower. MAPE was 16.9%.",
     ],
     stack: ["LightGBM", "scikit-learn", "ONNX"],
-    liveUrl: "https://beatkl-transit-web.onrender.com",
+    liveUrl: null,
     repoUrl: "https://github.com/timothylee58/beattraffic-kl",
     featured: true,
     source: "resume",
@@ -74,7 +76,7 @@ export const projects: Project[] = [
       "pgvector",
       "Redis",
     ],
-    liveUrl: "https://necrolegacy-web.onrender.com",
+    liveUrl: null,
     repoUrl: "https://github.com/timothylee58/NecroLegacy",
     featured: true,
     source: "repo",
@@ -92,6 +94,20 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/timothylee58/rojak-lingo",
     featured: true,
     source: "repo",
+  },
+  {
+    slug: "switchboard",
+    title: "Switchboard",
+    descriptor: "Governed multi-agent orchestration framework.",
+    bullets: [
+      "Supervisor-delegation agents run behind a governance layer with human-in-the-loop approval gates and audit logs.",
+      "An eval harness, LangSmith observability and GitHub Actions CI keep it honest. 15 of 15 tests pass.",
+    ],
+    stack: ["LangGraph", "Next.js 15"],
+    liveUrl: "https://switchboard.timothylee-lyy.workers.dev",
+    repoUrl: null,
+    featured: true,
+    source: "resume",
   },
   {
     slug: "vidstega",
@@ -123,7 +139,7 @@ export const projects: Project[] = [
       "Automated delivery alerts across Malaysia, Singapore and Hong Kong. Redis TTL caching cut external API calls by 60%, with exponential backoff and fallback to stale data.",
     ],
     stack: ["Node.js", "Express", "Slack Web API", "node-cron", "Redis"],
-    liveUrl: "https://slackbot-weather-production.up.railway.app/",
+    liveUrl: "https://slackbot-project-iu6tsq.fly.dev",
     repoUrl: "https://github.com/timothylee58/SlackBot-Project",
     featured: false,
     source: "resume",
@@ -140,3 +156,9 @@ export const projects: Project[] = [
     source: "repo",
   },
 ]
+
+export function projectBySlug(slug: string): Project {
+  const project = projects.find((p) => p.slug === slug)
+  if (!project) throw new Error("Unknown project: " + slug)
+  return project
+}

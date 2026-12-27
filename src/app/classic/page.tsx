@@ -4,6 +4,7 @@ import { RiCloseLine } from "@remixicon/react"
 import { ButtonLink } from "@/components/base/buttons/button"
 import ContributionLog from "@/components/ContributionLog"
 import {
+  achievements,
   certifications,
   education,
   experience,
@@ -55,6 +56,7 @@ export default function FullPortfolio() {
             <h1>Timothy Lee</h1>
             <p>{identity.summary}</p>
             <div className="mk-sources">
+              <Link href="/resume">Résumé</Link>
               <a href={"mailto:" + CONTACT_EMAIL}>Email me</a>
               {socials.slice(0, 2).map((s) => (
                 <a key={s.platform} href={s.url}>
@@ -146,6 +148,18 @@ export default function FullPortfolio() {
               </article>
             ))}
           <p>{honour}</p>
+        </section>
+        <section id="achievements">
+          <h2>Hackathon certificates</h2>
+          {achievements.map((award) => (
+            <article key={award.href}>
+              <h3>{award.event}</h3>
+              <div>
+                <p>{award.result} · {award.date}</p>
+                <a className="mk-inline" href={award.href}>{award.title}</a>
+              </div>
+            </article>
+          ))}
         </section>
         <section id="skills">
           <h2>Skills and languages</h2>

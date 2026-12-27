@@ -9,6 +9,7 @@ import { Vignette } from "./Illustration"
 const stationNames: Record<string, string> = {
   "Scacom Technology Sdn Bhd": "Scacom",
   "Easy Rooms Management Sdn Bhd": "Easy Rooms",
+  "Forest Interactive Foundation": "TechHive",
   "Self-directed": "Independent",
 }
 const stops = Array.from(new Set(experience.map((job) => job.company))).map((company) => {
@@ -31,7 +32,7 @@ export default function Journey() {
           <Button variant="ghost" key={label} aria-pressed={i === stop} onClick={() => setStop(i)}>
             <span className="mk-stop" aria-hidden="true" />
             <span className="mk-full-stop">{label}</span>
-            <span className="mk-compact-stop">{label === "Independent" ? "Solo" : label}</span>
+            <span className="mk-compact-stop">{label === "Independent" ? "Solo" : label === "TechHive" ? "Hive" : label}</span>
             <small>{year}</small>
           </Button>
         ))}
