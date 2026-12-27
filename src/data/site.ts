@@ -12,7 +12,7 @@ export const socials = [
   {
     platform: "LinkedIn",
     handle: "Timothy Lee Yung Yau",
-    url: "https://www.linkedin.com/in/lee-yung-yau-timothy-01a650158/",
+    url: "https://www.linkedin.com/in/timothy-leeyy/",
     label: "career",
   },
   {

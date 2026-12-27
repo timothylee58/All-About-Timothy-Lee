@@ -1,16 +1,26 @@
-# Tmthy
+# Timothy Lee — Midnight Mamak
 
-An interactive portfolio for Timothy Lee Yung Yau. Pilot a capsule through Horizon for projects, Dusk for experience and Space for skills and AI safety. The mission index opens each section directly. The server-rendered portfolio is also available at `/classic`.
+Pull up a chair at a late-night Malaysian mamak. Choose a menu entry or tap its illustration to explore the portfolio.
 
-![Tmthy landing screen with its illustrated orbit and flight capsule](docs/tmthy.webp)
+![Timothy Lee’s printed menu, with teh tarik, roti canai and an LRT above the shoplots](docs/mamak/desktop.jpg)
 
-The mission titles use locally hosted Instrument Serif. Geist and Geist Mono carry the interface and flight readouts. Portfolio facts and destinations live in `src/data`.
+| Object | Destination |
+| --- | --- |
+| Laptop | `/projects` prints a receipt for each build. Drag the bottom edge or select Tear off receipt to save a copy. |
+| LRT | `/journey` moves through five career stops. |
+| Lanyards | `/passes` opens an album of project builds and registrations. Stamps stay in the visitor’s browser. |
+| Cat and fan | `/after-hours` lets visitors fill three supper orders. |
+| Printer | `/contact` holds the contact slip, email address and downloadable vCard. |
+
+Tap Merdeka 118 for rain and the moon to pause motion. Use Escape to return home from a section. The full reading view at `/classic` keeps earlier links to experience, skills and the contribution skyline working. `/space` redirects to the mamak.
+
+The illustrated layers, typography and responsive layouts are in [src/mamak](src/mamak). The [design notes](docs/mamak/DESIGN.md) describe the artwork and type. Content lives in [src/data](src/data). Luma entries are public event links associated with registrations. They carry no attendance or award claims.
 
 ## Featured: Contribution Skyline
 
-A year of activity as a GitHub-style heat map that folds up into an isometric 3D skyline. Canvas + React, no chart library. Built for my portfolio site (Next.js, TypeScript, Tailwind, shadcn/ui), and it lives in [`src/components/ui/contribution-skyline.tsx`](src/components/ui/contribution-skyline.tsx).
+A year of activity as a GitHub-style heat map that folds up into an isometric 3D skyline. The [React canvas component](src/components/ui/contribution-skyline.tsx) draws it directly.
 
-[![Timothy Lee’s GitHub contribution skyline](https://mission-timothy.timothylee-lyy.workers.dev/skyline.svg)](https://mission-timothy.timothylee-lyy.workers.dev/classic#flight-log)
+[![Timothy Lee’s GitHub contribution skyline](https://timothyleeyungyau.site/skyline.svg)](https://timothyleeyungyau.site/classic#flight-log)
 
 The preview refreshes from my GitHub contribution calendar. Select it to explore the interactive skyline, inspect an individual day, or switch between the flat and 3D views.
 
@@ -46,5 +56,5 @@ Let's connect.
 ## Socials
 
 - https://jomqr.my/yungyaulee
-[Live portfolio](https://mission-timothy.timothylee-lyy.workers.dev/)
+[Live portfolio](https://timothyleeyungyau.site/)
 

@@ -1,6 +1,13 @@
-import Portfolio from "@/components/Portfolio"
+import HomeScene from "@/mamak/HomeScene"
+import { print } from "@/mamak/menu"
+
 export const dynamic = "force-dynamic"
 
 export default function Home() {
-  return <Portfolio />
+  return (
+    <>
+      <link rel="preload" as="image" href={print} fetchPriority="high" />
+      <HomeScene />
+    </>
+  )
 }

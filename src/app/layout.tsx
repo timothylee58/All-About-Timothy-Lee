@@ -5,6 +5,7 @@ import { DirectionProvider } from "@/components/foundations/direction/direction"
 import { CONTACT_EMAIL, identity, LINKS_PAGE_URL, SITE_URL, socials } from "@/data/site"
 import { certifications, education, honour, languages, skillGroups } from "@/data/profile"
 import "./globals.css"
+import "@/mamak/mamak.css"
 
 const GeistSans = localFont({
   src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
@@ -20,30 +21,50 @@ const GeistMono = localFont({
   preload: false,
   variable: "--font-geist-mono",
 })
-const instrumentSerif = localFont({
-  src: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
-  weight: "400",
-  style: "normal",
+const fraunces = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
+      style: "normal",
+      weight: "100 900",
+    },
+    {
+      path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",
+      style: "italic",
+      weight: "100 900",
+    },
+  ],
+  variable: "--font-press",
   display: "swap",
-  variable: "--font-mission-serif",
   fallback: ["Georgia", "serif"],
 })
-const title = identity.name + " — " + identity.headline
+
+const title = "Timothy Lee — Midnight Mamak"
 const description =
-  "AI engineer in Petaling Jaya, Malaysia building LLM and RAG systems end to end with Python, LangGraph, FastAPI, pgvector and Next.js. Creator of NakTahu AI."
+  "Pull up a chair. Explore Timothy Lee’s projects, work history and hackathon passes over roti canai and teh tarik."
+const preview = "/mamak/midnight-mamak.jpg"
+
 export const metadata: Metadata = {
-  title,
+  title: { default: title, template: "%s — Timothy Lee" },
   description,
-  ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: "/" } } : {}),
+  metadataBase: new URL(SITE_URL ?? `http://localhost:${process.env.PORT ?? 3000}`),
+  ...(SITE_URL ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
+    type: "website",
     title,
     description,
-    type: "website",
-    images: [{ url: "/mission/key-visual.jpg", width: 1200, height: 630, alt: title }],
+    images: [
+      {
+        url: preview,
+        width: 1200,
+        height: 630,
+        alt: "Timothy Lee’s illustrated late-night mamak table",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/mission/key-visual.jpg"] },
-  icons: { icon: "/mission/mark.svg" },
+  twitter: { card: "summary_large_image", title, description, images: [preview] },
 }
+
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -73,26 +94,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-US"
       dir="ltr"
-      className={cx(GeistSans.variable, GeistMono.variable, instrumentSerif.variable)}
-      suppressHydrationWarning
+      className={cx(GeistSans.variable, GeistMono.variable, fraunces.variable)}
     >
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/mission/orbit-portrait.avif"
-          media="(max-width: 759px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/mission/orbit.webp"
-          media="(min-width: 760px)"
-          fetchPriority="high"
-        />
-      </head>
-      <body>
+      <body className="mamak">
         <DirectionProvider locale="en-US">{children}</DirectionProvider>
         <script
           type="application/ld+json"

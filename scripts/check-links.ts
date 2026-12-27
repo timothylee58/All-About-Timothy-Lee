@@ -9,7 +9,7 @@ async function check(url: string) {
     try {
       const response = await fetch(url, {
         signal: AbortSignal.timeout(25000),
-        headers: { "User-Agent": "Tmthy-LinkCheck/1.0" },
+        headers: { "User-Agent": "TimothyLee-LinkCheck/1.0" },
       })
       await response.body?.cancel()
       if (response.ok) {

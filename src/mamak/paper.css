@@ -1,0 +1,1252 @@
+@reference "../styles/globals.css";
+
+@theme inline {
+  --text-press-display: clamp(2.75rem, 6.2vw, 6.5rem);
+  --text-press-display--font-weight: 730;
+  --text-press-display--line-height: 1.03;
+  --text-press-display--letter-spacing: -0.038em;
+  --text-press-title: clamp(1.75rem, 2.55vw, 2.8rem);
+  --text-press-title--font-weight: 680;
+  --text-press-title--line-height: 1.1;
+  --text-press-title--letter-spacing: -0.034em;
+}
+
+.mk-paper {
+  --rule: color-mix(in srgb, var(--color-press-ink) 37%, transparent);
+  --faint: color-mix(in srgb, var(--color-press-ink) 8%, transparent);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  min-block-size: 100svh;
+  padding: 1.25rem var(--gutter) 4rem;
+  background-image: url("/mamak/stock.svg");
+  background-blend-mode: multiply;
+  background-color: var(--color-press-stock);
+  container-type: inline-size;
+  & main {
+    max-inline-size: 76rem;
+    margin-inline: auto;
+  }
+  & button,
+  & a {
+    color: inherit;
+  }
+  & button:disabled {
+    opacity: 0.52;
+  }
+  & :is(button, a).mk-solid {
+    background: var(--color-press-ink);
+    color: var(--color-press-roll);
+    border-radius: 0.5rem;
+    padding-inline: 1rem;
+    &:hover {
+      background-color: var(--color-press-soft);
+    }
+  }
+  & :is(button, a.button-press-motion) {
+    min-block-size: 2.75rem;
+  }
+  & h2,
+  & h3,
+  & h1 {
+    font-family: var(--press);
+    font-variation-settings:
+      "SOFT" 62,
+      "WONK" 1;
+  }
+  & h2 {
+    @apply text-press-title;
+  }
+  & h3 {
+    @apply text-title-2-semibold;
+  }
+  & p {
+    @apply text-body-regular;
+    text-wrap: pretty;
+  }
+  & .mk-dates {
+    @apply text-body-2-regular;
+    color: var(--color-text-secondary);
+    font-family: var(--mono);
+  }
+  & .mk-inline,
+  & .mk-sources a,
+  & .mk-address {
+    text-decoration: underline;
+    text-decoration-thickness: 0.075em;
+    text-underline-offset: 0.2em;
+    &:hover {
+      text-decoration-thickness: 0.14em;
+    }
+  }
+}
+.mk-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-inline-size: 92rem;
+  margin-inline: auto;
+  & nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.6vw, 2rem);
+  }
+  & nav a {
+    @apply text-headline-medium;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-family: var(--press);
+    position: relative;
+    white-space: nowrap;
+    padding-inline: 0.35rem;
+  }
+  & .mk-brush {
+    color: var(--color-press-ink);
+    block-size: 2.5rem;
+    inline-size: calc(100% + 1.25rem);
+    inset-inline-start: -0.625rem;
+    z-index: -1;
+  }
+  & a[aria-current] {
+    color: var(--color-press-roll);
+    isolation: isolate;
+  }
+  & a[aria-current]:focus-visible {
+    outline-color: var(--color-press-ink);
+  }
+  & a[aria-current] .mk-brush {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  & nav a:hover:not([aria-current]) {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  & .mk-short {
+    display: none;
+  }
+  & .mk-close {
+    border: 2px solid currentColor;
+    border-radius: 50% 45% 53% 46%;
+    inline-size: 2.75rem;
+    flex-shrink: 0;
+    transition: rotate 0.18s;
+    &:hover {
+      rotate: 12deg;
+    }
+    & svg {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+    }
+  }
+}
+.mk-chapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: clamp(1.75rem, 4.8vh, 3.5rem) 1.375rem;
+  & h1 {
+    @apply text-press-display;
+    word-spacing: 0.056em;
+    display: flex;
+    align-items: center;
+    gap: 0.29em;
+    text-wrap: balance;
+  }
+  & .mk-number {
+    font-size: 0.39em;
+    transform: none;
+    flex: none;
+    margin: 0;
+  }
+  & p {
+    @apply text-title-3-regular;
+    margin-block-start: 0.875rem;
+    max-inline-size: 58ch;
+  }
+}
+.mk-emblem {
+  position: relative;
+  inline-size: clamp(9rem, 16vw, 14rem);
+  block-size: clamp(6.5rem, 10vw, 9rem);
+  flex-shrink: 0;
+  transform: rotate(4deg);
+  transition: transform 0.36s ease;
+  &:hover {
+    transform: rotate(-1deg) translateY(-0.2rem);
+  }
+  & .mk-cut {
+    width: 100%;
+    height: 100%;
+  }
+  [data-section="passes"] & {
+    & .mk-cut {
+      width: 64%;
+      position: absolute;
+      bottom: 0;
+      right: 5%;
+      rotate: 8deg;
+    }
+    & .mk-cut:last-child {
+      right: 41%;
+      rotate: -18deg;
+    }
+  }
+  [data-section="after-hours"] & {
+    rotate: -8deg;
+  }
+}
+.mk-rule {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  margin-block-end: clamp(1.5rem, 3.2vh, 2.5rem);
+}
+.mk-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--mono);
+  @apply text-body-2-medium;
+  & button {
+    inline-size: 2.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    &:hover {
+      background: var(--color-press-ink);
+      color: var(--color-press-roll);
+    }
+  }
+}
+
+/* A restaurant menu and the one printing slot it feeds. */
+.mk-projects,
+.mk-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7.5vw, 7rem);
+  align-items: start;
+  max-inline-size: 68rem;
+  margin-inline: auto;
+}
+.mk-list {
+  padding-block-start: 0.625rem;
+  & h2 {
+    margin-block-end: 1rem;
+  }
+  & ol {
+    display: grid;
+  }
+  & button {
+    @apply text-title-3-medium;
+    font-family: var(--press);
+    width: 100%;
+    height: auto;
+    padding: 0.75rem 0;
+    white-space: normal;
+    text-align: start;
+    overflow: visible;
+    border-radius: 0;
+    & > span {
+      inline-size: 100%;
+      gap: 0.75rem;
+      padding: 0;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    & > span > span:last-child {
+      @apply text-body-regular;
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+    &:hover,
+    &[aria-pressed="true"] {
+      & > span > span:first-child {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+    }
+    &[aria-pressed="true"] {
+      font-weight: 750;
+      & > span > span:last-child {
+        color: var(--color-press-roll);
+        background: var(--color-press-ink);
+        border-radius: 51% 46%;
+        padding: 0.125rem 0.375rem;
+      }
+    }
+  }
+}
+.mk-list i,
+.mk-contact li i {
+  border-block-end: 2px dotted var(--rule);
+  flex: 1 1 auto;
+  margin-block-end: 0.25em;
+  min-inline-size: 0.75rem;
+}
+.mk-order-area {
+  scroll-margin-block: 1rem;
+}
+.mk-order-area:focus {
+  outline: none;
+}
+.mk-order-area .mk-pager {
+  margin-block-end: 1.25rem;
+}
+.mk-feed {
+  position: relative;
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  isolation: isolate;
+}
+.mk-slot {
+  margin-inline: auto;
+  height: 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--color-press-ink);
+  box-shadow: 0 0 0 0.25rem var(--rule);
+}
+.mk-slip {
+  background-color: var(--color-press-roll);
+  background-image: url("/mamak/stock.svg");
+  background-blend-mode: multiply;
+  padding: 1.5rem clamp(1rem, 2.5vw, 2.25rem) 1rem;
+  margin: -0.5rem 1rem 0;
+  box-shadow: 0 0.5rem 1.125rem var(--faint);
+  position: relative;
+  transform-origin: top center;
+  animation: mk-feed 0.5s steps(14, end) backwards;
+  &:after {
+    content: "";
+    position: absolute;
+    block-size: 0.5rem;
+    inset-block-start: calc(100% - 1px);
+    inset-inline: 0;
+    background: var(--color-press-roll);
+    mask: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0) 0 0 / 1rem 0.5rem;
+  }
+  & h2 {
+    margin-block: 1rem 0.4rem;
+  }
+  & .mk-summary {
+    @apply text-headline-medium;
+  }
+  & .mk-method {
+    display: grid;
+    gap: 0.625rem;
+    margin-block: 1rem;
+  }
+  & .mk-tech {
+    @apply text-body-2-medium;
+    font-family: var(--mono);
+    border-block-start: 1px dashed var(--rule);
+    padding-block-start: 0.875rem;
+  }
+}
+.mk-slip-head {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  border-block-end: 1px dashed currentColor;
+  padding-block-end: 0.75rem;
+  font-family: var(--mono);
+  @apply text-body-2-medium;
+}
+.mk-sources {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 0.5rem;
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    @apply text-body-semibold;
+  }
+}
+.mk-tear {
+  display: flex;
+  justify-content: space-evenly;
+  border-block-start: 1px dashed var(--rule);
+  padding-block-start: 0.5rem;
+  & .mk-handle {
+    inline-size: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  & .mk-handle:active {
+    cursor: grabbing;
+  }
+  & :is(a, button):hover {
+    background: var(--faint);
+  }
+}
+[data-detached] .mk-slip {
+  transform: translateY(1.375rem) rotate(-2deg);
+  transition: transform 0.32s ease-out;
+}
+
+/* Journey: one position per employer, with overlapping roles kept together. */
+.mk-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-block-start: 2.5rem;
+  & .mk-compact-stop {
+    display: none;
+  }
+  & button {
+    white-space: normal;
+    text-align: center;
+    min-inline-size: 0;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    border-radius: 0;
+    font-family: var(--press);
+    @apply text-headline-medium;
+    & > span {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      inline-size: 100%;
+      padding: 0;
+    }
+    & small {
+      font-family: var(--mono);
+      @apply text-body-2-regular;
+    }
+    & .mk-stop {
+      display: block;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      background: var(--color-press-stock);
+      border: 2px solid currentColor;
+      border-radius: 100%;
+      margin-block-end: 0.5rem;
+      z-index: 1;
+    }
+    &:hover .mk-stop,
+    &[aria-pressed="true"] .mk-stop {
+      background: var(--color-press-ink);
+      box-shadow: inset 0 0 0 0.17rem var(--color-press-stock);
+    }
+    &[aria-pressed="true"] {
+      font-weight: 750;
+    }
+  }
+}
+.mk-tracks {
+  position: absolute;
+  inset-inline: 10%;
+  inset-block-start: 3rem;
+  block-size: 0.375rem;
+  border-block: 2px solid var(--color-press-ink);
+  pointer-events: none;
+}
+.mk-carriage {
+  position: absolute;
+  inset-block-end: 0.375rem;
+  width: 18%;
+  max-width: 9.5rem;
+  translate: -50% 0;
+  rotate: 6deg;
+  transition: left 0.8s cubic-bezier(0.35, 0.05, 0.25, 1);
+  & svg {
+    display: block;
+    width: 100%;
+  }
+}
+.mk-station {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-block-start: clamp(2rem, 6vh, 4rem);
+  & article {
+    max-width: 62ch;
+  }
+  & aside {
+    padding-inline-start: clamp(1.5rem, 4vw, 3rem);
+    border-inline-start: 1px dashed var(--rule);
+  }
+  & h2 {
+    margin-block-end: 1.5rem;
+  }
+  & h3 {
+    margin-block-end: 0.5rem;
+  }
+  & .mk-inline {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.5rem;
+  }
+}
+.mk-arrive {
+  animation: mk-arrive 0.32s ease-out;
+}
+.mk-job {
+  margin-block-end: 2rem;
+  & .mk-dates {
+    margin-block-end: 0.5rem;
+  }
+  & p + p {
+    margin-block-start: 0.5rem;
+  }
+}
+.mk-school {
+  margin-block-end: 1.25rem;
+  & h3 {
+    @apply text-headline-semibold;
+    margin-block-end: 0.25rem;
+  }
+  & .mk-dates {
+    margin-block-start: 0.375rem;
+  }
+}
+
+/* Let the contact links be the second printout from the table. */
+.mk-contact {
+  margin-block-start: 2.5rem;
+  & .mk-email {
+    padding-block-start: 1.5rem;
+  }
+  & .mk-address {
+    display: inline-block;
+    margin-block: 1rem 1.5rem;
+    overflow-wrap: anywhere;
+    @apply text-title-2-medium;
+  }
+  & .mk-slip {
+    transform: rotate(1deg);
+  }
+  & .mk-slip h2 {
+    margin-block-end: 0.75rem;
+  }
+  & ul {
+    border-block-end: 1px dashed var(--rule);
+    padding-block-end: 0.5rem;
+  }
+  & li a {
+    display: flex;
+    min-block-size: 2.75rem;
+    gap: 0.625rem;
+    align-items: baseline;
+    padding-block: 0.5625rem;
+    @apply text-body-medium;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    & span:last-child {
+      text-align: end;
+      @apply text-body-2-regular;
+      font-family: var(--mono);
+      overflow-wrap: anywhere;
+    }
+  }
+  & .mk-thanks {
+    @apply text-title-3-medium;
+    margin-block-start: 1rem;
+    font-family: var(--press);
+    font-style: italic;
+    text-align: center;
+  }
+}
+.mk-contact-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  & a:hover {
+    background: var(--faint);
+  }
+}
+@keyframes mk-feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -1rem;
+  }
+  to {
+    clip-path: inset(-2rem);
+    translate: 0 0;
+  }
+}
+@keyframes mk-arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+/* The centre seam and binding keep both halves on a single spread. */
+.mk-scrapbook {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.mk-book-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+  & p {
+    @apply text-body-2-medium;
+    font-family: var(--mono);
+  }
+}
+.mk-book {
+  display: grid;
+  position: relative;
+  background: var(--color-press-ink);
+  border-radius: 0.5rem 0.875rem 0.875rem 0.5rem;
+  border: 0.625rem solid var(--color-press-ink);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  perspective: 110rem;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  box-shadow: 0 0.5rem 0 var(--rule);
+}
+.mk-leaf {
+  background: var(--color-press-roll) url("/mamak/stock.svg");
+  background-blend-mode: multiply;
+  padding: clamp(1.5rem, 3.5vw, 3.25rem);
+  display: flex;
+  transform-origin: right;
+  animation: mk-page 0.56s cubic-bezier(0.22, 0.72, 0.19, 1) backwards;
+  &:last-child {
+    transform-origin: left;
+    animation-name: mk-turn;
+    & .mk-ticket {
+      rotate: 1.8deg;
+    }
+  }
+}
+.mk-book[data-back] {
+  & .mk-leaf {
+    animation-name: mk-turn;
+  }
+  & .mk-leaf:last-child {
+    animation-name: mk-page;
+  }
+}
+.mk-binding {
+  position: absolute;
+  left: 50%;
+  inset-block: 8%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
+  width: 2.875rem;
+  pointer-events: none;
+  & i {
+    block-size: 0.5rem;
+    border-radius: 0.375rem;
+    border: 2px solid var(--color-press-ink);
+    background: var(--color-press-paper);
+    box-shadow: 0 0.12rem var(--rule);
+  }
+}
+.mk-ticket {
+  width: 100%;
+  min-width: 0;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: clamp(1rem, 2vw, 2rem);
+  border: 2px solid var(--color-press-ink);
+  border-radius: 0.875rem;
+  outline: 1px solid var(--rule);
+  outline-offset: -0.5rem;
+  background: var(--color-press-stock) url("/mamak/stock.svg");
+  background-blend-mode: multiply;
+  rotate: -1.8deg;
+  box-shadow: 0.125rem 0.3rem var(--faint);
+  &::before {
+    content: "";
+    align-self: center;
+    inline-size: 3.5rem;
+    block-size: 0.6rem;
+    border-radius: 0.875rem;
+    background: var(--color-press-roll);
+    border: 1px solid var(--rule);
+    margin-block-end: 1.375rem;
+  }
+  & .mk-ticket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @apply text-body-2-regular;
+    font-family: var(--mono);
+    border-block-end: 1px dashed currentColor;
+    padding-block-end: 0.75rem;
+  }
+  & h2 {
+    margin-block: 1rem 0.5rem;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  & .mk-pass-posts {
+    @apply text-body-medium;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    margin-block-start: 0.75rem;
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.5rem;
+    }
+  }
+  & .mk-organisers {
+    @apply text-body-2-regular;
+    margin-block-start: 0.5rem;
+    text-wrap: pretty;
+  }
+  & .mk-ticket-date {
+    font-family: var(--mono);
+  }
+  & .mk-notes {
+    max-width: 32ch;
+    margin-block-start: 1.25rem;
+  }
+  & footer {
+    margin-block-start: auto;
+    padding-block-start: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    & a {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      @apply text-body-medium;
+    }
+    & button:hover {
+      background: var(--faint);
+    }
+  }
+}
+.mk-stamp {
+  position: absolute;
+  inset-inline-end: -1.125rem;
+  inset-block-start: -1.125rem;
+  background: var(--color-press-paper) url("/mamak/stock.svg");
+  color: var(--color-press-ink);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--press);
+  @apply text-body-2-bold;
+  text-transform: uppercase;
+  border: 4px double;
+  rotate: 14deg;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 51% 48%;
+  animation: mk-stamp 0.3s ease-out;
+  pointer-events: none;
+}
+@keyframes mk-stamp {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+  68% {
+    scale: 0.92;
+  }
+}
+@keyframes mk-turn {
+  from {
+    transform: rotateY(-89deg);
+  }
+}
+@keyframes mk-page {
+  from {
+    transform: rotateY(15deg);
+  }
+}
+
+/* The same table, enlarged for the last orders interaction. */
+.mk-night-shift {
+  display: grid;
+  grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.mk-restaurant {
+  width: 100%;
+  aspect-ratio: 1212/765;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--color-press-ink);
+  color: var(--color-press-paper);
+  border: 0.35rem solid var(--color-press-ink);
+  border-radius: 50% 49% 2% 2% / 22% 23% 2% 2%;
+  & .mk-tableau {
+    position: absolute;
+    width: 137.96%;
+    height: 123%;
+    bottom: 0;
+    right: 0;
+  }
+  & .mk-target {
+    color: var(--color-press-paper);
+  }
+  & .mk-target:not(:disabled):hover {
+    outline: 2px dashed var(--color-press-paper);
+    outline-offset: -0.25rem;
+  }
+  & .mk-fan {
+    opacity: 0.92;
+  }
+  &[data-fan="0"] .mk-blades {
+    animation-play-state: paused;
+  }
+  &[data-fan="1"] .mk-blades {
+    animation-duration: 3.5s;
+  }
+  &[data-fan="2"] .mk-blades {
+    animation-duration: 0.62s;
+  }
+  &[data-pet] .mk-cat {
+    transform: translateY(-11px) rotate(-4deg);
+    animation: mk-peek 0.64s ease both;
+  }
+  &[data-pet] .mk-purr {
+    opacity: 1;
+  }
+  & .mk-miaow {
+    @apply text-title-3-semibold;
+    position: absolute;
+    right: 2%;
+    top: 11%;
+    background: var(--color-press-paper);
+    color: var(--color-press-ink);
+    padding: 0.5rem 0.875rem;
+    border-radius: 49% 52%;
+    font-family: var(--press);
+    rotate: -6deg;
+  }
+}
+.mk-pad {
+  & h2 {
+    margin-block: 0.75rem 1rem;
+    text-wrap: balance;
+  }
+  & .mk-prompt {
+    min-block-size: 3rem;
+  }
+  & .mk-tray {
+    margin-block: 1rem;
+    border-block-start: 1px dashed var(--rule);
+  }
+  & .mk-tray button {
+    inline-size: 100%;
+    border-block-end: 1px dashed var(--rule);
+    border-radius: 0;
+    block-size: auto;
+    padding-block: 0.875rem;
+    & > span {
+      justify-content: space-between;
+      inline-size: 100%;
+      @apply text-headline-medium;
+    }
+    &:hover:not(:disabled) {
+      background: var(--faint);
+    }
+    & b {
+      font-family: var(--mono);
+    }
+    &:disabled {
+      opacity: 1;
+    }
+  }
+}
+.mk-shift-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  & button:hover:not(:disabled, .mk-solid) {
+    background: var(--faint);
+  }
+}
+@media (max-width: 1100px) {
+  .mk-mast {
+    & nav {
+      gap: 1.25rem;
+    }
+    & .mk-long {
+      display: none;
+    }
+    & .mk-short {
+      display: inline;
+    }
+    & nav a {
+      @apply text-body-medium;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .mk-station,
+  .mk-contact,
+  .mk-projects {
+    gap: 2rem;
+  }
+  .mk-ticket h2 {
+    @apply text-title-1-bold;
+  }
+  .mk-mast nav {
+    gap: 0.75rem;
+  }
+  .mk-slip {
+    margin-inline: 0.5rem;
+  }
+  .mk-tear :is(a, button) {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 760px) {
+  .mk-paper {
+    padding-block-start: max(0.875rem, env(safe-area-inset-top));
+  }
+  .mk-mast {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.75rem;
+    & .mk-close {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    & nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      gap: 0.25rem;
+      justify-content: space-between;
+    }
+    & nav a {
+      @apply text-body-medium;
+      padding-inline: 0;
+    }
+    & .mk-brush {
+      inline-size: calc(100% + 0.875rem);
+      inset-inline-start: -0.4375rem;
+      block-size: 2.25rem;
+    }
+  }
+  .mk-chapter {
+    margin-block: 1.75rem 1.25rem;
+    gap: 0.5rem;
+    & h1 {
+      font-size: clamp(2.25rem, 7.2vw, 3.25rem);
+    }
+    & p {
+      @apply text-headline-regular;
+      max-width: 36ch;
+    }
+    & .mk-emblem {
+      inline-size: 19vw;
+      block-size: 17vw;
+    }
+  }
+  .mk-rule {
+    margin-block-end: 1.25rem;
+  }
+  .mk-projects,
+  .mk-contact,
+  .mk-station,
+  .mk-night-shift {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .mk-projects {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .mk-projects,
+  .mk-contact,
+  .mk-night-shift {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+  .mk-list {
+    padding: 0;
+  }
+  .mk-list button {
+    @apply text-headline-medium;
+  }
+  .mk-slip {
+    padding: 1.25rem 1rem 0.875rem;
+  }
+  .mk-rail button {
+    @apply text-body-2-medium;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .mk-rail button small {
+    @apply text-caption-1-regular;
+  }
+  .mk-station {
+    margin-block-start: 2rem;
+    gap: 1rem;
+  }
+  .mk-station aside {
+    border: 0;
+    border-block-start: 1px dashed var(--rule);
+    padding-inline-start: 0;
+    padding-block-start: 1.5rem;
+  }
+  .mk-contact {
+    margin-block-start: 0;
+  }
+  .mk-contact .mk-email {
+    padding-block-start: 0;
+  }
+  .mk-contact .mk-address {
+    @apply text-headline-medium;
+  }
+  .mk-contact-actions {
+    gap: 0.25rem;
+  }
+  .mk-book {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .mk-binding {
+    display: none;
+  }
+  .mk-leaf {
+    padding: 1.5rem;
+  }
+  .mk-ticket {
+    min-height: 17rem;
+    padding: 1.25rem;
+  }
+  .mk-ticket::before {
+    margin-block-end: 1rem;
+  }
+  .mk-night-shift {
+    gap: 1.5rem;
+  }
+  .mk-pad .mk-prompt {
+    min-block-size: 0;
+  }
+}
+@media (max-width: 540px) {
+  .mk-paper {
+    --gutter: 1rem;
+  }
+  .mk-mast nav a {
+    font-size: clamp(0.75rem, 3.45vw, 0.94rem);
+  }
+  .mk-mast .mk-brush {
+    inset-inline-start: -0.3125rem;
+    inline-size: calc(100% + 0.625rem);
+  }
+  .mk-chapter {
+    display: block;
+    margin-block-start: 1.25rem;
+    & h1 {
+      font-size: clamp(2rem, 9.6vw, 3rem);
+    }
+    & p {
+      @apply text-body-regular;
+    }
+    & .mk-emblem {
+      display: none;
+    }
+  }
+  .mk-contact .mk-address {
+    font-size: 1rem;
+  }
+  .mk-mast .mk-wordmark {
+    font-size: 1.5rem;
+  }
+  .mk-book-tools {
+    flex-wrap: wrap;
+  }
+  .mk-book-tools p,
+  .mk-pager {
+    @apply text-caption-1-medium;
+  }
+  .mk-pager {
+    gap: 0.5rem;
+  }
+  .mk-rail {
+    padding-block-start: 1.875rem;
+  }
+  .mk-tracks {
+    inset-block-start: 2.375rem;
+  }
+  .mk-rail button {
+    @apply text-caption-1-medium;
+  }
+  .mk-rail .mk-full-stop {
+    display: none;
+  }
+  .mk-rail .mk-compact-stop {
+    display: block;
+    min-height: 2.5rem;
+  }
+  .mk-rail button small {
+    max-width: 5ch;
+    line-height: 1.2;
+  }
+  .mk-rail button .mk-stop {
+    margin-block-end: 0.225rem;
+  }
+  .mk-contact li a span:last-child {
+    @apply text-caption-1-regular;
+  }
+}
+@media (max-width: 375px) {
+  .mk-mast nav a {
+    font-size: 0.75rem;
+  }
+  .mk-contact .mk-address {
+    @apply text-body-medium;
+  }
+  .mk-slip-head,
+  .mk-contact li a {
+    @apply text-caption-1-medium;
+  }
+  .mk-contact li a {
+    gap: 0.375rem;
+  }
+  .mk-ticket {
+    padding: 1rem;
+  }
+  .mk-leaf {
+    padding: 1rem;
+  }
+  .mk-book {
+    border-width: 0.4rem;
+  }
+  .mk-book-tools p {
+    margin-inline: auto;
+  }
+  .mk-ticket footer {
+    padding-block-start: 0.5rem;
+  }
+  .mk-rail button {
+    font-size: 0.7rem;
+  }
+  .mk-ticket footer button {
+    padding-inline: 0;
+  }
+  .mk-stamp {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+@media (scripting: none) {
+  .mk-paper button,
+  .mk-paper .mk-rail,
+  .mk-paper .mk-pager,
+  .mk-paper .mk-list,
+  .mk-book-tools {
+    display: none;
+  }
+  .mk-projects {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .mk-paper noscript a {
+    display: inline-block;
+    min-height: 2.75rem;
+    text-decoration: underline;
+  }
+  .mk-night-shift .mk-prompt,
+  .mk-contact-actions button {
+    display: none;
+  }
+}
+/* Continuous reading and print layout. */
+.mk-cv {
+  & main {
+    max-inline-size: 68rem;
+  }
+  & .mk-chapter p {
+    max-inline-size: 66ch;
+  }
+  & section {
+    border-block-start: 3px double var(--color-press-ink);
+    padding-block: 2rem;
+    scroll-margin-block-start: 1rem;
+  }
+  & h2 {
+    margin-block-end: 1.5rem;
+  }
+  & h3 {
+    overflow-wrap: anywhere;
+  }
+  & article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 1rem 2.5rem;
+    padding-block: 1.25rem;
+    break-inside: avoid;
+  }
+  & article + article {
+    border-block-start: 1px dashed var(--rule);
+  }
+  & p + p,
+  & h3 + p,
+  & li + li {
+    margin-block-start: 0.5rem;
+  }
+  & p:not(.mk-dates),
+  & li {
+    @apply text-headline-regular;
+  }
+  & .mk-sources {
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  & summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    @apply text-headline-medium;
+    padding-block: 1rem;
+  }
+  & .mk-contributions {
+    margin-block-end: 1.5rem;
+    --color-background: var(--color-press-roll);
+    --color-foreground: var(--color-press-ink);
+    --color-muted-foreground: var(--color-press-soft);
+    --color-border: var(--rule);
+    & button {
+      min-block-size: auto;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .mk-cv article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+@media print {
+  .mk-cv {
+    padding: 0;
+    background: none;
+  }
+  .mk-cv .mk-mast,
+  .mk-cv #flight-log {
+    display: none;
+  }
+}

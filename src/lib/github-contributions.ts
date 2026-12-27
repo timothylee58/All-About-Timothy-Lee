@@ -3,7 +3,7 @@ import { publicCalendar } from "./public-calendar"
 import type { ContributionDay } from "@/components/ui/contribution-skyline"
 import { CALENDAR_QUERY, parseCalendar } from "@/lib/github-calendar"
 
-// Both views use the same calendar and fall back explicitly when GitHub is unavailable.
+// The portfolio and public SVG share one contribution calendar.
 export async function getContributions(login: string): Promise<ContributionDay[] | null> {
   const cached = calendars.get(login)
   if (cached && Date.now() < cached.until) return cached.days
@@ -21,7 +21,7 @@ async function fetchContributions(login: string): Promise<ContributionDay[] | nu
     if (!token) return await publicCalendar(login)
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "mission-timothy" },
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": "timothy-lee-portfolio" },
       body: JSON.stringify({ query: CALENDAR_QUERY, variables: { login } }),
     })
     if (!res.ok) {
