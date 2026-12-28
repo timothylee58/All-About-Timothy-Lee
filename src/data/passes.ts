@@ -76,6 +76,7 @@ export const passes: Pass[] = [
   },
   build("Meta Global AI Developer Hackathon", "Indie track", "rojak-lingo", "Meta"),
   build("Kiroween", "2026", "necrolegacy", "Kiro"),
+  build("seKODlah TecHive Hackathon", "16–18 May 2026", "bajet-buddy", "Forest Interactive Foundation"),
   registration(
     "Codex Community Hackathon Singapore",
     "22 Dec 2026",
