@@ -5,7 +5,7 @@ import { print } from "./menu"
 // supplies the scenery, paper textures and each independently moving cutout.
 const outlines = {
   skyline:
-    "M514 0H536V166L610 181L622 183L637 197L656 205V171L719 145V0H1672V941H335L353 801L392 789L411 778L416 730L454 682L506 649L515 615V479L512 436L471 406L411 389L411 375L498 372L517 316L629 310L646 271L636 215L551 202L514 183Z",
+    "M514 0H536V166L610 181L622 183L637 197L656 205L701 203L719 145V0H1672V941H335L353 801L392 789L411 778L416 730L454 682L506 649L515 615V479L512 436L471 406L411 389L411 375L498 372L517 316L629 310L646 271L636 215L551 202L514 183Z",
   train:
     "M1015 201Q1017 181 1026 169Q1029 165 1041 163L1283 127Q1308 122 1314 139L1326 167L1324 171L1015 206Z",
   line: "M964 124L1180 81L1352 112L1415 151L1415 161L988 210L970 174Z",
@@ -49,7 +49,7 @@ export function Grain() {
 
 // Standalone vignettes use the same blocks as the moving homepage.
 const crops = {
-  merdeka: "584 0 120 210",
+  twinTowers: "580 0 128 210",
   mug: "509 500 246 267",
   laptop: "760 371 510 365",
   train: "1009 119 324 94",
@@ -61,10 +61,10 @@ const crops = {
 
 export function Vignette({ kind }: { kind: keyof typeof crops }) {
   const id = useId()
-  if (kind === "merdeka") {
+  if (kind === "twinTowers") {
     return (
-      <svg aria-hidden="true" className="mk-cut" viewBox={crops.merdeka}>
-        <Merdeka />
+      <svg aria-hidden="true" className="mk-cut" viewBox={crops.twinTowers}>
+        <TwinTowers />
       </svg>
     )
   }
@@ -82,27 +82,29 @@ export function Vignette({ kind }: { kind: keyof typeof crops }) {
   )
 }
 
-// Asymmetric spire and folded glass faces, hatched in the same two inks as the shoplots.
-function Merdeka() {
-  const id = useId()
-  const silhouette = "M616 203L621 110L625 83L639 58L651 45L656 78L664 111L669 203Z"
+// Both towers share the same stepped setbacks and stainless-steel floor bands.
+function TwinTowers() {
+  const paper = "var(--color-press-paper)"
+  const ink = "var(--color-press-ink)"
+  const profile = "M0 35L6 49V57H9V69H13V84H16V105H19V140H22V206H-22V140H-19V105H-16V84H-13V69H-9V57H-6V49Z"
   return (
-    <g stroke="var(--color-press-paper)" strokeLinejoin="round" fill="none">
-      <defs>
-        <clipPath id={id}><path d={silhouette} /></clipPath>
-      </defs>
-      <path d="M647 56L651 9L653 58Z" fill="var(--color-press-paper)" />
-      <path d={silhouette} fill="var(--color-press-ink)" strokeWidth="1.6" />
-      <g clipPath={"url(#" + id + ")"}>
-        <path fill="var(--color-press-paper)" opacity=".68" d="M615 204L624 77L652 43L633 117Z M633 117L664 111L647 163Z" />
-        <path fill="var(--color-press-paper)" opacity=".33" d="M633 117L651 45L665 111Z M647 163L669 203H628Z" />
-        {Array.from({ length: 57 }, (_, i) => (
-          <path key={i} transform={"translate(0 " + (45 + i * 2.85) + ")"}
-            d="M615 4L635 0L672 4" stroke={i % 4 === 0 ? "var(--color-press-paper)" : "var(--color-press-ink)"} strokeWidth=".95" />
-        ))}
-        <path d="M615 202L633 117L651 45L664 111L633 117L625 82L655 78L633 117L647 163L665 111M626 205L647 163L670 203M620 111L647 163" />
-        <path strokeDasharray="2 2 6 3" strokeWidth="1.4" d="M624 90L620 201M658 99L662 202M650 111L651 200M637 105L632 202" />
-      </g>
+    <g stroke={paper} strokeLinejoin="round" fill={ink}>
+      <path d="M629 136L644 111L659 136" strokeWidth="2" fill="none" />
+      <path d="M607 101H681V112H607Z" strokeWidth="2" />
+      <path d="M607 106H681" strokeWidth="2" />
+      {[610, 678].map((x) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          <path d="M0 6V42M-2 37V26H2V37" strokeWidth="2" />
+          <circle cy="25" r="2.5" fill={paper} />
+          <path d={profile} strokeWidth="1.8" />
+          <path d="M-5 49L0 35V204H-5ZM5 58H8V205H5ZM-13 85H-10V205H-13ZM-19 106H-16V205H-19Z" fill={paper} opacity=".52" />
+          {Array.from({ length: 45 }, (_, i) => {
+            const y = 45 + i * 3.6
+            const w = y < 57 ? 6 : y < 69 ? 9 : y < 84 ? 13 : y < 105 ? 16 : y < 140 ? 19 : 22
+            return <path key={i} d={`M${-w} ${y}l${w} 1.5 ${w} -1.5`} strokeWidth={i % 5 ? 1.25 : 2.2} />
+          })}
+        </g>
+      ))}
     </g>
   )
 }
@@ -314,7 +316,7 @@ export const Illustration = memo(function Illustration() {
           <path d="M969 0L1672 -110V1H969Z" />
         </clipPath>
       </defs>
-      <Merdeka />
+      <TwinTowers />
       <Cutout shape="skyline" />
       <g className="mk-awning">
         <g clipPath="url(#mk-roof)">

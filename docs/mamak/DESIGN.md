@@ -47,6 +47,6 @@ Highlight an object and its text together on pointer or focus. Preserve link sem
 
 ## Material and motion
 
-Use the original artwork from the selected mockup as a texture for SVG layers. Merdeka 118 rises behind the shoplots. The ink responds to the pointer, and a tap scatters a few flecks. The moon pauses the scene. Merdeka 118 toggles rain. Allow under a second for each object to move into its chapter. Reduced motion bypasses travel and disables ambient movement. Plain written directions take priority over hidden interactions.
+Use the original artwork from the selected mockup as a texture for SVG layers. The Petronas Twin Towers rise behind the shoplots. The ink responds to the pointer, and a tap scatters a few flecks. The moon pauses the scene. The Petronas Twin Towers toggle rain. Allow under a second for each object to move into its chapter. Reduced motion bypasses travel and disables ambient movement. Plain written directions take priority over hidden interactions.
 
 Use short, concrete English sentences alongside natural Malay phrases. Attribute projects and dates to the existing data, and link passes to public event pages. See [the brief](intake.md) and [references](research-notes.md). The locally served Fraunces and Geist families use the SIL Open Font License. Interface symbols come from [Remix Icon](https://remixicon.com/) under Remix Icon License 1.0.

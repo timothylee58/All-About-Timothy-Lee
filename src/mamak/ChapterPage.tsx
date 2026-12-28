@@ -11,7 +11,7 @@ import { Vignette } from "./Illustration"
 
 const pages = {
   projects: { art: "laptop", line: "Pick a project from the menu. I’ll print you a receipt." },
-  journey: { art: "merdeka", line: "From setting up restaurant tills to writing software. Pick a stop." },
+  journey: { art: "twinTowers", line: "From setting up restaurant tills to writing software. Pick a stop." },
   passes: { art: "leftPass", line: "A scrapbook of projects, certificates and event passes." },
   "after-hours": { art: "mug", line: "One last order before the shutters come down." },
   contact: { art: "printer", line: "Got something in mind? Pull up a chair." },

@@ -12,7 +12,7 @@ The illustration doubles as a menu. Each object has a matching text link.
 | [Cat and fan](https://timothyleeyungyau.site/after-hours) | Fill three supper orders. |
 | [Printer](https://timothyleeyungyau.site/contact) | Get my email address or save my contact card. |
 
-Tap Merdeka 118 for rain or the moon to pause motion. Press Escape to return to the table. The [reading view](https://timothyleeyungyau.site/classic) includes my experience, skills and contribution skyline. Older links to `/space` redirect home.
+Tap the Petronas Twin Towers for rain or the moon to pause motion. Press Escape to return to the table. The [reading view](https://timothyleeyungyau.site/classic) includes my experience, skills and contribution skyline. Older links to `/space` redirect home.
 
 See [the design notes](DESIGN.md), [illustration and layout](../../src/mamak), and [portfolio content](../../src/data). Event registrations link to public Luma listings and don’t imply attendance or an award.
 

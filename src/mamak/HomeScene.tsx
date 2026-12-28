@@ -162,7 +162,7 @@ export default function HomeScene() {
             variant="ghost"
             className="mk-target mk-hit-tower"
             aria-pressed={rain}
-            aria-label="Merdeka 118 — Toggle rain"
+            aria-label="Petronas Twin Towers — Toggle rain"
             onClick={() => setRain(!rain)}
             {...highlight("tower")}
           />
